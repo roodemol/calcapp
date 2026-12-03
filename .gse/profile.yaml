@@ -18,7 +18,8 @@ dimensions:
   decision_involvement: collaborative
   project_domain: web
   team_context: solo
-  learning_goals: []
+  learning_goals:
+    - "the GSE-One method"
   contextual_tips: true
   emoji: true
 inferred:
