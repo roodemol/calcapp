@@ -99,35 +99,35 @@ _Questions needing resolution before these requirements are finalised. Structure
 - **OQ-001** — REQ-002: how is a storage failure detected, and where does the message live (which component)?
   - resolves_in: DESIGN
   - impact: architectural
-  - status: pending
+  - status: resolved
   - raised_at: REQ-002
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-12-03"
+  - resolved_in: DESIGN
+  - answer: "Add readExpenses(): {ok:true, expenses} | {ok:false}; keep loadExpenses() unchanged so existing tests still pass. The add flow reads first and refuses to write on a failed read (prevents overwriting data it could not see); a failed write is caught, the form is kept, and a message is shown via role=alert."
+  - answered_by: user
+  - confidence: High
+  - traces: [DEC-004]
 
 - **OQ-002** — REQ-001: what exactly is the accepted date rule (regular expression plus calendar validity)?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-001
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-12-03"
+  - resolved_in: DESIGN
+  - answer: "Accept only YYYY-MM-DD (pattern \d{4}-\d{2}-\d{2}) AND a real calendar date; reject 2026-13-01 and 2026-11-31. Trim stray spaces first and store the trimmed value."
+  - answered_by: user
+  - confidence: High
+  - traces: [DEC-005]
 
 - **OQ-003** — REQ-004: what does the friendly screen say, and how is it wired (React Router `errorElement`)?
   - resolves_in: DESIGN
   - impact: behavioral
-  - status: pending
+  - status: resolved
   - raised_at: REQ-004
-  - resolved_at: ""
-  - resolved_in: ""
-  - answer: ""
-  - answered_by: ""
-  - confidence: ""
-  - traces: []
+  - resolved_at: "2026-12-03"
+  - resolved_in: DESIGN
+  - answer: "A small ErrorScreen component with a friendly message and a link home, wired as the router errorElement so it catches both unknown paths and render errors."
+  - answered_by: user
+  - confidence: High
+  - traces: [DEC-006]

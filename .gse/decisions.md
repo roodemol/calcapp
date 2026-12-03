@@ -46,3 +46,54 @@
 - **Rationale:** The user chose the strongest isolation. `.worktrees/` is already git-ignored, so the extra folders do not clutter commits.
 - **Consequences:** Now — extra `.worktrees/` directories appear when a task starts; later — cleaner parallel work and fewer branch-switch mistakes. Reversible to branch-only at any time.
 - **Traces:** derives_from: []
+
+### DEC-004 — Storage failure detection: read-before-write with a result type
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Activity:** /gse:design
+- **Decision:** Detect storage failures by wrapping the browser-storage calls and adding `readExpenses()` that returns success/failure; keep `loadExpenses()` unchanged; the add flow reads before writing and refuses to write when the read failed.
+- **Context:** REQ-002 requires that a storage failure never loses an expense and never blanks the dashboard (RVW-5). Returning `[]` on any read failure would be indistinguishable from "no data" and could cause an overwrite of unreadable data.
+- **Options considered:** A. Wrap the calls, keep the signatures, add a result-returning `readExpenses()` (chosen); B. change `loadExpenses()` to return a result; C. a module-level error flag.
+- **Excluded alternative:** Option B — rejected: it would break the existing round-trip tests and the deliberate "the read guard mirrors the write contract" decision recorded in `storage.ts`.
+- **Rationale:** preserves the existing contract (existing tests stay green) while giving the pages the failure signal they need; read-before-write prevents overwriting data that could not be read.
+- **Consequences:** Now — one new function plus try/catch around two calls; 3 months — a reusable failure signal for future storage work; 1 year — no behavioural drift in the read contract.
+- **Reversibility:** Low cost
+- **Review trigger:** if a second consumer of the expense list appears, revisit the result shape.
+- **Traces:** derives_from: [OQ-001, REQ-002] | impacts: [TASK-002] | supersedes: []
+
+### DEC-005 — Date validation: strict `YYYY-MM-DD` plus a calendar check
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Activity:** /gse:design
+- **Decision:** Accept only `YYYY-MM-DD` (pattern `\d{4}-\d{2}-\d{2}`) **and** a real calendar date; trim stray spaces first and store the trimmed value.
+- **Context:** RVW-3/RVW-4 — the date is only checked for emptiness, so non-ISO dates reach storage and are silently dropped from the monthly total.
+- **Options considered:** A. Strict pattern plus a calendar check (chosen); B. pattern only (would accept `2026-13-01`); C. permissive parsing via a `Date` object.
+- **Excluded alternative:** Option C — rejected: `Date` parsing is locale- and implementation-dependent and would accept ambiguous formats.
+- **Rationale:** matches REQ-001's acceptance criteria exactly; deterministic and easy to test.
+- **Consequences:** Now — a small pure function plus tests; 3 months — dates stay comparable by `slice(0, 7)`; 1 year — a stable stored format.
+- **Reversibility:** Low cost
+- **Review trigger:** if a date picker is introduced, revisit the accepted formats.
+- **Traces:** derives_from: [OQ-002, REQ-001] | impacts: [TASK-001] | supersedes: []
+
+### DEC-006 — Error screen via the router `errorElement`
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-03
+- **Activity:** /gse:design
+- **Decision:** Add an `ErrorScreen` component with a friendly message and a link home, and wire it as the router's `errorElement`.
+- **Context:** RVW-11 — no `errorElement` is configured, so unknown paths and render errors show the default screen or a blank page.
+- **Options considered:** A. `errorElement` plus an `ErrorScreen` component (chosen); B. a catch-all `*` route; C. per-route error boundaries.
+- **Excluded alternative:** Option B — rejected: a catch-all route catches unknown paths but not render errors.
+- **Rationale:** one mechanism satisfies both of REQ-004's acceptance criteria.
+- **Consequences:** Now — one component plus one route field; 3 months — a single place for error UX; 1 year — no change.
+- **Reversibility:** Low cost
+- **Review trigger:** none foreseen.
+- **Traces:** derives_from: [OQ-003, REQ-004] | impacts: [TASK-004] | supersedes: []
