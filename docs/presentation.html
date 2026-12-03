@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How I used GSE-One on CalcApp</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --good: #4ade80;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font: 20px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #deck { width: min(960px, 92vw); }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fade .18s ease-in; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  h1 { font-size: 2.1em; margin: 0 0 .2em; line-height: 1.15; }
+  h2 { font-size: 1.5em; margin: 0 0 .6em; color: var(--accent); }
+  .sub { color: var(--muted); font-size: .95em; }
+  ul { padding-left: 1.2em; }
+  li { margin: .35em 0; }
+  .card {
+    background: var(--panel);
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 22px 26px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: .92em; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #334155; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  code { background: #0b1220; padding: 1px 6px; border-radius: 5px; font-size: .88em; color: #cbd5e1; }
+  .pill { display: inline-block; background: #0b1220; border: 1px solid #334155; border-radius: 999px; padding: 2px 10px; font-size: .8em; color: var(--muted); }
+  .good { color: var(--good); }
+  .warn { color: var(--warn); }
+  .muted { color: var(--muted); }
+  .foot {
+    position: fixed; bottom: 14px; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 24px; color: var(--muted); font-size: .8em;
+  }
+  .foot button {
+    background: var(--panel); color: var(--ink); border: 1px solid #334155;
+    border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: .95em;
+  }
+  .foot button:hover { border-color: var(--accent); color: var(--accent); }
+  ol { padding-left: 1.2em; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 700px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div id="deck">
+
+  <!-- 1 -->
+  <section class="slide active">
+    <h1>How I used GSE-One on CalcApp</h1>
+    <p class="sub">A first practice — 3 December 2026</p>
+    <p class="sub">Gilles · CalcApp (React + TypeScript personal budget tracker)</p>
+    <p style="margin-top:1.4em"><span class="pill">Discover GSE-One</span> <span class="pill">Sprint 1</span> <span class="pill">Full mode</span></p>
+    <p class="sub" style="margin-top:1.6em">Use ← / → (or the buttons) to move through the slides.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <h2>The starting point</h2>
+    <div class="card">
+      <ul>
+        <li><strong>CalcApp</strong> — a personal budget tracker: add an expense, list expenses with a monthly total, delete with confirmation, data kept in the browser.</li>
+        <li><strong>v0.1 already delivered</strong> — 8 test files, a GitHub Actions CI pipeline, a Docker build.</li>
+        <li><strong>GSE-One installed, but never used yet</strong> — so this was the first real session.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <h2>The journey so far</h2>
+    <div class="card">
+      <ol>
+        <li><code>/gse:go</code> — detected the project (existing app, no GSE state yet)</li>
+        <li><strong>Profile</strong> — 13 preferences set (language, experience, who decides…)</li>
+        <li><strong>Mode Gate</strong> — chose <strong>Full</strong></li>
+        <li><strong>Save the setup</strong> — the guardrail blocked a direct commit → branch, then merge</li>
+        <li><strong>Collect</strong> — inventoried what already exists</li>
+        <li><strong>Assess</strong> — found the gaps (10 open review findings…)</li>
+        <li><strong>Plan</strong> — proposed 6 tasks, I trimmed to 3</li>
+        <li><strong>Requirements</strong> — 3 testable requirements</li>
+        <li class="muted">next → <strong>Design</strong></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <h2>The Gates I passed</h2>
+    <div class="card">
+      <table>
+        <tr><th>Gate</th><th>My choice</th></tr>
+        <tr><td>Chat language</td><td>English</td></tr>
+        <tr><td>Experience level</td><td>Beginner</td></tr>
+        <tr><td>Who decides</td><td>We decide together</td></tr>
+        <tr><td>Lifecycle mode</td><td><strong>Full</strong></td></tr>
+        <tr><td>Commit straight on <code>main</code> (guardrail)</td><td><strong>Branch, then merge</strong> — refused the direct commit</td></tr>
+        <tr><td>Git strategy</td><td>worktree</td></tr>
+        <tr><td>Sprint plan</td><td>Approved, then <strong>trimmed to 3 tasks</strong></td></tr>
+      </table>
+      <p class="sub" style="margin-top:.8em">A “Gate” is a point where GSE-One stops and asks me to decide.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <h2>Decisions recorded</h2>
+    <div class="card">
+      <table>
+        <tr><th>Entry</th><th>Decision</th><th>Tier</th></tr>
+        <tr><td>DEC-001</td><td>Lifecycle mode = Full</td><td>Gate</td></tr>
+        <tr><td>DEC-002</td><td>Main line protected — save via a branch, then merge</td><td>Gate</td></tr>
+        <tr><td>DEC-003</td><td>Git strategy = worktree</td><td>Gate</td></tr>
+      </table>
+      <p class="sub" style="margin-top:.8em">Kept in the decision journal (<code>.gse/decisions.md</code>).</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <h2>What GSE-One produced</h2>
+    <div class="two">
+      <div class="card">
+        <p><strong>Project state</strong></p>
+        <ul>
+          <li><code>profile.yaml</code> — my preferences</li>
+          <li><code>config.yaml</code> — project settings</li>
+          <li><code>status.yaml</code> — progress tracker</li>
+          <li><code>backlog.yaml</code> — the task list</li>
+          <li><code>plan.yaml</code> — sprint 1 plan</li>
+          <li><code>decisions.md</code> — the decision journal</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><strong>Documents</strong></p>
+        <ul>
+          <li><code>docs/sprints/sprint-01/reqs.md</code> — the requirements</li>
+          <li><code>docs/tracking.md</code> — my course sheet, filled in as we went</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <h2>Sprint 1 — after trimming</h2>
+    <div class="card">
+      <p class="sub">Goal: <em>harden input handling and error handling</em></p>
+      <table>
+        <tr><th>#</th><th>Task</th><th>Points</th></tr>
+        <tr><td>1</td><td>Validate &amp; trim the expense date</td><td>2</td></tr>
+        <tr><td>2</td><td>Guard storage access against errors</td><td>2</td></tr>
+        <tr><td>3</td><td>Friendly error screen for unknown pages</td><td>1</td></tr>
+        <tr><th colspan="2">Total</th><th>5 / 10</th></tr>
+      </table>
+      <p class="sub" style="margin-top:.8em">3 other tasks (safe id, test-strengthening, quality goal) went back to the task list.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <h2>Friction &amp; open questions</h2>
+    <div class="card">
+      <ul>
+        <li><span class="warn">◆</span> The <strong>guardrail blocked my direct commit</strong> to the main line — I asked to commit on main, saw the consequence, and chose <em>branch, then merge</em> instead.</li>
+        <li><span class="warn">◆</span> My first “branch + commit in one command” <strong>failed</strong>: the guardrail checks the current branch <em>before</em> running the command. Splitting it into two steps fixed it.</li>
+        <li><span class="warn">◆</span> <code>/gse:go</code> found the <code>.gse/</code> folder <strong>present but empty of state</strong>, so it treated the project as “existing” and skipped the <strong>adopt-mode question</strong> (“add traceability metadata to your existing files?”). <span class="muted">(to confirm against the teacher's slides)</span></li>
+        <li><span class="warn">◆</span> My <strong>profile</strong> had several values <em>inferred</em> (scientific background, project type, team) rather than asked.</li>
+      </ul>
+      <p class="sub" style="margin-top:.8em">These are things <em>I</em> observed in this session — the comparison with the teacher's slides is for me to check.</p>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <h2>What I learned</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Gate</strong> — GSE-One stops and asks <em>me</em> to decide; nothing moves without my answer.</li>
+        <li><strong>Guardrail</strong> — a rule enforced automatically; to break it I must say so explicitly and give a reason.</li>
+        <li><strong>Sprint</strong> — a short, focused block of work with a goal.</li>
+        <li><strong>Complexity points</strong> — a rough effort unit (≈ one working session); the cycle has a budget.</li>
+        <li><strong>Artefact</strong> — any produced document or file, tracked with an ID.</li>
+        <li><strong>Tests come first</strong> — the requirement’s acceptance criteria become the checks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <h2>Next</h2>
+    <div class="card">
+      <ol>
+        <li><strong>Design</strong> — settle how the fixes work (how storage failure is detected, the exact date rule, the friendly screen).</li>
+        <li><strong>Preview</strong> — see it before building.</li>
+        <li><strong>Tests</strong> — write the checks.</li>
+        <li><strong>Produce</strong> — build it.</li>
+        <li><strong>Review</strong> → <strong>Fix</strong> → <strong>Deliver</strong>.</li>
+      </ol>
+      <p class="sub" style="margin-top:1em">Thank you. 🎯</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="foot">
+  <button id="prev">← Prev</button>
+  <span id="counter"></span>
+  <button id="next">Next →</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    document.getElementById('counter').textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = () => show(i - 1);
+  document.getElementById('next').onclick = () => show(i + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>
