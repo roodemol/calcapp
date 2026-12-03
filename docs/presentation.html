@@ -97,8 +97,9 @@
         <li><strong>Collect</strong> — inventoried what already exists</li>
         <li><strong>Assess</strong> — found the gaps (10 open review findings…)</li>
         <li><strong>Plan</strong> — proposed 6 tasks, I trimmed to 3</li>
-        <li><strong>Requirements</strong> — 3 testable requirements</li>
-        <li class="muted">next → <strong>Design</strong></li>
+        <li><strong>Requirements</strong> — 3 testable requirements (REQ-001/002/004)</li>
+        <li><strong>Design</strong> — how the fixes work (DES-001/002/003); security pass clean</li>
+        <li class="muted">next → <strong>Preview</strong> (paused)</li>
       </ol>
     </div>
   </section>
@@ -116,6 +117,8 @@
         <tr><td>Commit straight on <code>main</code> (guardrail)</td><td><strong>Branch, then merge</strong> — refused the direct commit</td></tr>
         <tr><td>Git strategy</td><td>worktree</td></tr>
         <tr><td>Sprint plan</td><td>Approved, then <strong>trimmed to 3 tasks</strong></td></tr>
+        <tr><td>Design questions (OQ-001…003)</td><td>Accepted all three proposals</td></tr>
+        <tr><td>Design approval</td><td>Approved; small choices accepted as-is</td></tr>
       </table>
       <p class="sub" style="margin-top:.8em">A “Gate” is a point where GSE-One stops and asks me to decide.</p>
     </div>
@@ -130,6 +133,9 @@
         <tr><td>DEC-001</td><td>Lifecycle mode = Full</td><td>Gate</td></tr>
         <tr><td>DEC-002</td><td>Main line protected — save via a branch, then merge</td><td>Gate</td></tr>
         <tr><td>DEC-003</td><td>Git strategy = worktree</td><td>Gate</td></tr>
+        <tr><td>DEC-004</td><td>Storage failure detection — read before write</td><td>Gate</td></tr>
+        <tr><td>DEC-005</td><td>Date rule — strict <code>YYYY-MM-DD</code> + calendar check</td><td>Gate</td></tr>
+        <tr><td>DEC-006</td><td>Error screen via the router <code>errorElement</code></td><td>Gate</td></tr>
       </table>
       <p class="sub" style="margin-top:.8em">Kept in the decision journal (<code>.gse/decisions.md</code>).</p>
     </div>
@@ -154,6 +160,7 @@
         <p><strong>Documents</strong></p>
         <ul>
           <li><code>docs/sprints/sprint-01/reqs.md</code> — the requirements</li>
+          <li><code>docs/sprints/sprint-01/design.md</code> — the design decisions</li>
           <li><code>docs/tracking.md</code> — my course sheet, filled in as we went</li>
         </ul>
       </div>
@@ -174,6 +181,30 @@
       </table>
       <p class="sub" style="margin-top:.8em">3 other tasks (safe id, test-strengthening, quality goal) went back to the task list.</p>
     </div>
+  </section>
+
+  <!-- 7b -->
+  <section class="slide">
+    <h2>Requirements &amp; design at a glance</h2>
+    <div class="two">
+      <div class="card">
+        <p><strong>Requirements</strong></p>
+        <ul>
+          <li>REQ-001 — dates validated &amp; trimmed <span class="pill">Must</span></li>
+          <li>REQ-002 — a failed save never loses an expense <span class="pill">Must</span></li>
+          <li>REQ-004 — helpful screen for bad pages <span class="pill">Should</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <p><strong>Design</strong></p>
+        <ul>
+          <li>DES-001 — read before write; a failed read blocks the write</li>
+          <li>DES-002 — <code>YYYY-MM-DD</code> + a real calendar date</li>
+          <li>DES-003 — one <code>ErrorScreen</code> as the router <code>errorElement</code></li>
+        </ul>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:.8em">Design-time security pass: no HIGH or MEDIUM findings.</p>
   </section>
 
   <!-- 8 -->
@@ -224,8 +255,8 @@
     <h2>Next</h2>
     <div class="card">
       <ol>
-        <li><strong>Design</strong> — settle how the fixes work (how storage failure is detected, the exact date rule, the friendly screen).</li>
-        <li><strong>Preview</strong> — see it before building.</li>
+        <li><strong>Design</strong> — <span class="good">done</span> (DES-001/002/003, security pass clean).</li>
+        <li><strong>Preview</strong> — <span class="warn">in progress</span> — see the screens before building.</li>
         <li><strong>Tests</strong> — write the checks.</li>
         <li><strong>Produce</strong> — build it.</li>
         <li><strong>Review</strong> → <strong>Fix</strong> → <strong>Deliver</strong>.</li>
