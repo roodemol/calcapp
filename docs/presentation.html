@@ -181,12 +181,12 @@
     <h2>Friction &amp; open questions</h2>
     <div class="card">
       <ul>
+        <li><span class="warn">✱</span> <strong>The tool never asked me to switch on “Contextual tips”.</strong> On my first run I carried on without it until I got stuck, and had to start over. GSE-One's own profile rules say this setting must always be <em>asked</em>, never assumed — so this is a real gap, not a mistake of mine.</li>
         <li><span class="warn">◆</span> The <strong>guardrail blocked my direct commit</strong> to the main line — I asked to commit on main, saw the consequence, and chose <em>branch, then merge</em> instead.</li>
         <li><span class="warn">◆</span> My first “branch + commit in one command” <strong>failed</strong>: the guardrail checks the current branch <em>before</em> running the command. Splitting it into two steps fixed it.</li>
-        <li><span class="warn">◆</span> <code>/gse:go</code> found the <code>.gse/</code> folder <strong>present but empty of state</strong>, so it treated the project as “existing” and skipped the <strong>adopt-mode question</strong> (“add traceability metadata to your existing files?”). <span class="muted">(to confirm against the teacher's slides)</span></li>
-        <li><span class="warn">◆</span> My <strong>profile</strong> had several values <em>inferred</em> (scientific background, project type, team) rather than asked.</li>
+        <li><span class="warn">◆</span> <code>/gse:go</code> found the <code>.gse/</code> folder <strong>present but empty of state</strong>, so it skipped the <strong>adopt-mode question</strong> (“add traceability metadata to your existing files?”).</li>
       </ul>
-      <p class="sub" style="margin-top:.8em">These are things <em>I</em> observed in this session — the comparison with the teacher's slides is for me to check.</p>
+      <p class="sub" style="margin-top:.8em">The first item is the one that actually cost me time (a full restart); the others are smaller frictions.</p>
     </div>
   </section>
 
