@@ -44,7 +44,7 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
-| Sprint plan | GSE-One proposed 6 tasks for 10 of 10 points | I understood … ; if it is wrong … ; I would have … | Kept 3 tasks (dates, storage guard, error screen); returned the other 3 to the pool |
+| Sprint plan | GSE-One proposed 6 tasks for 10 of 10 points | GSE-One proposed 6 tasks for 10 of 10 points; I understood ___ ; if it is wrong ___ ; I would have ___ . My change: kept 3 tasks (dates, storage guard, error screen), returned the other 3 to the pool. | Kept 3 tasks (dates, storage guard, error screen); returned the other 3 to the pool |
 
 Tasks in `.gse/plan.yaml`: TASK-001, TASK-002, TASK-004 — complexity points: 5
 
