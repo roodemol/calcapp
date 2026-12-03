@@ -43,8 +43,11 @@ workflow:
     - activity: reqs
       completed_at: "2026-12-03T15:45:00+01:00"
       notes: "3 functional REQs (REQ-001, REQ-002, REQ-004); sprint trimmed to TASK-001/002/004"
-  active: design
-  pending: [preview, tests, produce, review, deliver]
+    - activity: design
+      completed_at: "2026-12-03T16:05:00+01:00"
+      notes: "DES-001/002/003; OQ-001..003 resolved; design security pass clean (4 LOW, 2 folded in)"
+  active: preview
+  pending: [tests, produce, review, deliver]
   skipped: []
 
 coherence:
@@ -59,4 +62,4 @@ coherence:
 risks: []
 
 created: "2026-12-03T15:30:00+01:00"
-updated: "2026-12-03T15:45:00+01:00"
+updated: "2026-12-03T16:05:00+01:00"
