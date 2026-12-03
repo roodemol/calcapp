@@ -37,8 +37,8 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
 |---|---|---|---|
-| Mode | **Full** — the complete guided path (requirements → design → preview → tests → build → review → lessons). Assessed the project as moderately complex: a real app with automated tests, a CI pipeline and a Docker build. | _to record — see note below_ | **Full** |
-| Commit straight on `main` (guardrail) | Save the GSE-One setup files directly. The project's own rule (`AGENTS.md`) and GSE-One's guardrail both say the main line must only receive finished work, so a direct commit to `main` is blocked. | _to record — see note below_ | **Branch, then merge** — refused the direct commit; saved the setup on `chore/gse-init` and merged it into `main`. |
+| Mode | **Full** — the complete guided path (requirements → design → preview → tests → build → review → lessons). Assessed the project as moderately complex: a real app with automated tests, a CI pipeline and a Docker build. | Understood it after asking what would change between the modes; if it's wrong I lose time on extra steps; I would still have chosen Full. | **Full** |
+| Commit straight on `main` (guardrail) | Save the GSE-One setup files directly. The project's own rule (`AGENTS.md`) and GSE-One's guardrail both say the main line must only receive finished work, so a direct commit to `main` is blocked. | Understood it — the guardrail was clear; if it's wrong, unfinished work could reach the main line; I would still choose branch-then-merge (I first asked to commit on main, then changed my mind). | **Branch, then merge** — refused the direct commit; saved the setup on `chore/gse-init` and merged it into `main`. |
 
 ### Exercise — Plan the sprint
 
