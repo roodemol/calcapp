@@ -37,8 +37,8 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My choice |
 |---|---|---|---|
-| Mode | | | |
-| Commit straight on `main` (guardrail) | | | |
+| Mode | **Full** — the complete guided path (requirements → design → preview → tests → build → review → lessons). Assessed the project as moderately complex: a real app with automated tests, a CI pipeline and a Docker build. | _to record — see note below_ | **Full** |
+| Commit straight on `main` (guardrail) | Save the GSE-One setup files directly. The project's own rule (`AGENTS.md`) and GSE-One's guardrail both say the main line must only receive finished work, so a direct commit to `main` is blocked. | _to record — see note below_ | **Branch, then merge** — refused the direct commit; saved the setup on `chore/gse-init` and merged it into `main`. |
 
 ### Exercise — Plan the sprint
 
