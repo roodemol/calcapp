@@ -44,7 +44,7 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
-| Sprint plan | GSE-One proposed 6 tasks for 10 of 10 points | GSE-One proposed 6 tasks for 10 of 10 points; I understood ___ ; if it is wrong ___ ; I would have ___ . My change: kept 3 tasks (dates, storage guard, error screen), returned the other 3 to the pool. | Kept 3 tasks (dates, storage guard, error screen); returned the other 3 to the pool |
+| Sprint plan | GSE-One proposed 6 tasks for 10 of 10 points (goal: v0.1 polish) | **1. Do I understand what is proposed?** Yes — the 10 review findings became 6 tasks worth the full 10-point budget. **2. What do I lose if it is wrong?** The three deferred fixes (safe id, test-strengthening, measurable NFR) wait in the pool; a sprint is one day, so the cost is time, not correctness. **3. Would I have chosen differently?** Yes, and I did: I kept 3 tasks and returned the other 3 to the pool. | Kept 3 tasks (TASK-001 dates, TASK-002 storage guard, TASK-004 error screen = 5 points); returned TASK-003, TASK-005, TASK-006 to the pool |
 
 Tasks in `.gse/plan.yaml`: TASK-001, TASK-002, TASK-004 — complexity points: 5
 
@@ -52,10 +52,10 @@ Tasks in `.gse/plan.yaml`: TASK-001, TASK-002, TASK-004 — complexity points: 5
 
 | Activity | What GSE-One proposed | My change or my refusal, and why |
 |---|---|---|
-| `/gse-reqs` | | |
-| My measurable non-functional requirement | | |
-| `/gse-design` (Gate) | | |
-| `/gse-preview` | | |
+| `/gse-reqs` | 3 functional REQs, each with Given/When/Then criteria — REQ-001 date validated and trimmed, REQ-002 a failed save never loses the expense, REQ-004 a friendly screen for unknown paths and render errors | **1. Understood?** Yes — each REQ traces to a review finding and has a testable criterion. **2. What do I lose if it is wrong?** The agent would build the wrong behaviour; caught at review/demo, bounded because the criteria are testable. **3. Would I have chosen differently?** Yes — I kept only these 3 REQs and moved REQ-003 and REQ-005 (with their tasks) to the pool. |
+| My measurable non-functional requirement | None in the sprint — the draft REQ-005 (reliability) went back to the pool with TASK-006 | **Suggestion:** "the dashboard lists 1,000 expenses in under 200 ms" — measurable and testable. Not yet in `reqs.md`: bring TASK-006 back to make it part of this sprint. |
+| `/gse-design` (Gate) | 3 design decisions — DES-001 storage-failure detection (read-before-write result type), DES-002 strict `YYYY-MM-DD` plus a calendar check, DES-003 error screen via the router `errorElement`; security pass clean (4 LOW, 2 folded in) | **1. Understood?** Yes, after asking each option's consequences now / in 3 months / in 1 year. **2. What do I lose if it is wrong?** Option 2 (change `loadExpenses()`) would break the round-trip tests and the read/write contract. **3. Would I have chosen differently?** No change here — I took the recommended option for DES-001/002/003. |
+| `/gse-preview` | _(active activity — proposal not recorded yet)_ | _(to fill after the preview Gate)_ |
 
 ## Day 4 morning
 
