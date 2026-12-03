@@ -3,7 +3,7 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.5"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_sprint: 1                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
@@ -87,19 +87,7 @@ last_activity_timestamp: "2026-12-03T15:04:25+01:00"  # ISO 8601 timestamp
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:                      # list of { activity, completed_at, sprint, notes }
-  - activity: /gse:go
-    completed_at: "2026-12-03T15:04:25+01:00"
-    sprint: 0
-    notes: "Existing project adopted; profile established (Gilles, beginner, collaborative); mode set to Full"
-  - activity: /gse:collect
-    completed_at: "2026-12-03T15:04:25+01:00"
-    sprint: 0
-    notes: "Inventoried existing CalcApp artefacts: 9 src files, 7 tests, 4 docs, CI + Docker"
-  - activity: /gse:assess
-    completed_at: "2026-12-03T15:04:25+01:00"
-    sprint: 0
-    notes: "v0.1 goals all covered; 10 open review findings; 6 candidate tasks created in pool"
+activity_history: []                   # list of { activity, completed_at, sprint, notes }
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 1           # incremented each /gse:go or /gse:resume with no TASK status change

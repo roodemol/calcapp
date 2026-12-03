@@ -8,22 +8,22 @@ items:
     title: "Validate and trim the expense date"
     description: "The date is checked trimmed but stored untrimmed (RVW-3), and only emptiness is checked so non-ISO dates reach storage and are silently dropped from the total (RVW-4)."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "A date like ' 2026-11-10 ' is stored trimmed; a non-ISO date is rejected with a message naming the field; existing tests still pass."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-3, RVW-4"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/expense-dates"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -37,28 +37,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"
 
   - id: TASK-002
     title: "Guard browser-storage access against errors"
     description: "Neither getItem nor setItem is guarded; a storage error in the add flow throws before navigating home and loses the expense (RVW-5)."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "If the browser's storage throws on read or write, the app shows a message instead of crashing and losing the expense."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-5"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/storage-error-guard"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -72,28 +72,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"
 
   - id: TASK-003
     title: "Generate expense ids without requiring a secure context"
     description: "crypto.randomUUID() is undefined over plain HTTP or on older Safari, so submitting throws (RVW-6)."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: could
     complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "Adding an expense works without crypto.randomUUID available, still producing a unique id."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-6"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/safe-expense-id"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -107,28 +107,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"
 
   - id: TASK-004
     title: "Show a friendly error screen for unknown paths"
     description: "No errorElement is configured, so unknown paths and render errors show the default error screen or a blank page (RVW-11)."
     artefact_type: code
-    sprint: null
+    sprint: 1
     priority: could
     complexity: 1
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "Visiting an unknown path shows a friendly page with a link back home, not a blank screen."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-11"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/feat/error-screen"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -142,28 +142,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"
 
   - id: TASK-005
     title: "Strengthen tests around storage and the add-to-dashboard flow"
     description: "Storage tests only use id-less drafts and treat corrupt JSON as a parse error, so the wrong-shape crash is untested (RVW-7); one money assertion is tautological (RVW-8); the add-flow test never checks the dashboard list (RVW-10)."
     artefact_type: test
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "Storage tests cover wrong-shaped stored data; the add-flow test asserts the dashboard list; the tautological money assertion is removed or made meaningful."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: review
     origin_ref: "RVW-7, RVW-8, RVW-10"
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/test/strengthen-tests"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -177,28 +177,28 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"
 
   - id: TASK-006
     title: "Define and verify one measurable non-functional requirement"
     description: "No non-functional requirement is recorded or verified. The course asks for one measurable NFR (e.g. accessibility or performance) written with a target and checked."
     artefact_type: requirement
-    sprint: null
+    sprint: 1
     priority: should
     complexity: 2
     traces:
       implements: []
       derives_from: []
     acceptance_criteria: "One non-functional requirement is written with a measurable target and verified by a test or a documented check."
-    status: open
+    status: planned
     requires_review: true
     delivered_at: null
     completed_at: null
     origin: user
     origin_ref: null
     git:
-      branch: null
-      branch_status: null
+      branch: "gse/sprint-01/docs/quality-goal"
+      branch_status: planned
       worktree: null
       worktree_status: null
       last_commit: null
@@ -212,4 +212,4 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:10:00+01:00"
+    updated: "2026-12-03T15:30:00+01:00"

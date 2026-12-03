@@ -1,0 +1,67 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+
+version: 1
+id: PLN-001
+sprint: 1
+mode: full
+status: active
+goal: "v0.1 polish: close the deferred review findings and set one measurable quality goal."
+
+tasks:
+  - id: TASK-001
+    order: 1
+    complexity: 2
+    branch: gse/sprint-01/feat/expense-dates
+  - id: TASK-002
+    order: 2
+    complexity: 2
+    branch: gse/sprint-01/feat/storage-error-guard
+  - id: TASK-003
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/feat/safe-expense-id
+  - id: TASK-004
+    order: 4
+    complexity: 1
+    branch: gse/sprint-01/feat/error-screen
+  - id: TASK-005
+    order: 5
+    complexity: 2
+    branch: gse/sprint-01/test/strengthen-tests
+  - id: TASK-006
+    order: 6
+    complexity: 2
+    branch: gse/sprint-01/docs/quality-goal
+
+budget:
+  total: 10
+  consumed: 0
+  remaining: 10
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-03T15:04:25+01:00"
+      notes: "Inventoried existing CalcApp artefacts"
+    - activity: assess
+      completed_at: "2026-12-03T15:04:25+01:00"
+      notes: "Gap analysis: v0.1 goals covered; 10 open review findings; 6 candidate tasks created"
+    - activity: plan
+      completed_at: "2026-12-03T15:30:00+01:00"
+      notes: "Sprint 1 planned: 6 tasks, 10/10 points; goal = v0.1 polish"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-03T15:30:00+01:00"
+  scope_changes: []
+  alerts: []
+
+risks: []
+
+created: "2026-12-03T15:30:00+01:00"
+updated: "2026-12-03T15:30:00+01:00"
