@@ -245,6 +245,54 @@
     </div>
   </section>
 
+  <!-- 7d -->
+  <section class="slide">
+    <h2>All the tasks, in detail</h2>
+    <div class="card">
+      <table>
+        <tr><th>Task</th><th>What it does</th><th>Pts</th><th>Kept?</th></tr>
+        <tr>
+          <td><strong>TASK-001</strong> <span class="sub">date validation</span></td>
+          <td>Trim stray spaces; accept only a real <code>YYYY-MM-DD</code> date; reject a bad one with a message.</td>
+          <td>2</td>
+          <td class="good">✅ kept</td>
+        </tr>
+        <tr>
+          <td><strong>TASK-002</strong> <span class="sub">storage guard</span></td>
+          <td>Read before writing; if the read fails, don’t write; a failed write keeps the form and shows a message.</td>
+          <td>2</td>
+          <td class="good">✅ kept</td>
+        </tr>
+        <tr>
+          <td><strong>TASK-003</strong> <span class="sub">safe id</span></td>
+          <td>Add an expense even when the browser can’t make a secure id.</td>
+          <td>1</td>
+          <td class="muted">pool</td>
+        </tr>
+        <tr>
+          <td><strong>TASK-004</strong> <span class="sub">error screen</span></td>
+          <td>One friendly screen for unknown pages <em>and</em> render errors.</td>
+          <td>1</td>
+          <td class="good">✅ kept</td>
+        </tr>
+        <tr>
+          <td><strong>TASK-005</strong> <span class="sub">strengthen tests</span></td>
+          <td>Test wrong-shaped stored data; assert the dashboard list; drop a tautological check.</td>
+          <td>2</td>
+          <td class="muted">pool</td>
+        </tr>
+        <tr>
+          <td><strong>TASK-006</strong> <span class="sub">quality goal</span></td>
+          <td>Write and verify one measurable non-functional requirement.</td>
+          <td>2</td>
+          <td class="muted">pool</td>
+        </tr>
+        <tr><th colspan="2">Kept: 3 tasks</th><th>5</th><th>of 10</th></tr>
+      </table>
+      <p class="sub" style="margin-top:.8em">TASK-001–005 come from the code review (<code>RVW-…</code>); TASK-006 comes from the course.</p>
+    </div>
+  </section>
+
   <!-- 8 -->
   <section class="slide">
     <h2>Friction &amp; open questions</h2>
