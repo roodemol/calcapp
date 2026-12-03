@@ -81,13 +81,25 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # the ledger bounded in size while preserving historical signal.
 workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
 
-last_activity: "/gse:go"               # e.g., /gse:produce
-last_activity_timestamp: "2026-12-03T15:05:00+01:00"  # ISO 8601 timestamp
+last_activity: "/gse:assess"           # e.g., /gse:produce
+last_activity_timestamp: "2026-12-03T15:04:25+01:00"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes }
+activity_history:                      # list of { activity, completed_at, sprint, notes }
+  - activity: /gse:go
+    completed_at: "2026-12-03T15:04:25+01:00"
+    sprint: 0
+    notes: "Existing project adopted; profile established (Gilles, beginner, collaborative); mode set to Full"
+  - activity: /gse:collect
+    completed_at: "2026-12-03T15:04:25+01:00"
+    sprint: 0
+    notes: "Inventoried existing CalcApp artefacts: 9 src files, 7 tests, 4 docs, CI + Docker"
+  - activity: /gse:assess
+    completed_at: "2026-12-03T15:04:25+01:00"
+    sprint: 0
+    notes: "v0.1 goals all covered; 10 open review findings; 6 candidate tasks created in pool"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
