@@ -103,7 +103,13 @@ activity_history:                      # list of { activity, completed_at, sprin
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {}               # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+  TASK-001: open
+  TASK-002: open
+  TASK-003: open
+  TASK-004: open
+  TASK-005: open
+  TASK-006: open
 
 # Review findings counter (used by hooks)
 review_findings_open: 0
