@@ -1,0 +1,133 @@
+---
+gse:
+  type: requirement
+  sprint: 1
+  branch: gse/sprint-01/integration
+  elicitation_summary: "User's words: 'Reliable, it's important not to lose expenses' and 'It should never crash.' Agent reformulation: the quality priorities for this cycle are reliability (no expense is ever lost) and robustness (the app copes with bad input and unexpected storage behaviour instead of crashing)."
+  traces:
+    derives_from: [PLN-001]
+    decided_by: []
+  status: approved
+  created: "2026-12-03"
+  updated: "2026-12-03"
+---
+
+# Requirements — Sprint 1
+
+> Goal (revised): **v0.1 polish — harden input handling and error handling.**
+> Sprint trimmed to TASK-001, TASK-002, TASK-004 (5 points). TASK-003, TASK-005 and TASK-006 returned to the backlog pool.
+>
+> ID convention: REQ-001..REQ-099 for functional requirements, REQ-101..REQ-199 for non-functional requirements.
+
+## Functional Requirements
+
+### REQ-001 — The expense date is validated and trimmed
+
+- **Type:** functional
+- **Actor:** the app's user (a person tracking their own expenses)
+- **Capability:** the app checks the date field and stores a clean value
+- **Rationale:** so a mistyped date cannot silently vanish from the monthly total
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given a date with stray spaces like ` 2026-11-10 `, when the user saves, then it is stored as `2026-11-10` and counts toward that month's total.
+  2. Given a date that is not a real calendar date in `YYYY-MM-DD` form (e.g. `2026-13-01`, `2026-11-31`, `2026-1-1`, `10/11/2026`), when the user saves, then a message names the date field (announced with `role="alert"`) and nothing is saved.
+- **Traces:** derives_from (TASK-001) | tested_by (—)
+
+### REQ-002 — A failed save never loses the expense
+
+- **Type:** functional
+- **Actor:** the app's user
+- **Capability:** the app handles browser-storage failures on both read and write
+- **Rationale:** so a storage problem cannot destroy the user's entry or blank the dashboard
+- **Priority:** Must
+- **Acceptance Criteria:**
+  1. Given storage fails when **writing**, when the user submits a valid expense, then the app stays on the form with the entered values intact and shows a message (`role="alert"`); it does not navigate away as if it succeeded.
+  2. Given storage fails when **reading**, when the dashboard loads, then the app shows a message (`role="alert"`) and an empty list, instead of a blank screen.
+- **Traces:** derives_from (TASK-002) | tested_by (—)
+
+### REQ-004 — A helpful screen for unknown pages and render errors
+
+- **Type:** functional
+- **Actor:** the app's user
+- **Capability:** the app shows a friendly screen when a page is unknown or fails to render
+- **Rationale:** so the app never leaves the user on a blank page
+- **Priority:** Should
+- **Acceptance Criteria:**
+  1. Given the user opens a path that does not exist, when it loads, then a friendly message with a link home is shown.
+  2. Given a page **throws while rendering**, when that happens, then the same friendly screen is shown, not a blank page.
+- **Traces:** derives_from (TASK-004) | tested_by (—)
+
+## Non-Functional Requirements
+
+None in this sprint. (A reliability NFR was drafted as REQ-005 with TASK-006; both were moved to the backlog pool — see below.)
+
+## Deferred to the backlog pool
+
+- **REQ-003** — Adding an expense works without a secure context (TASK-003) — drafted; task returned to the pool.
+- **REQ-005** — Reliability goal, measurable (TASK-006) — drafted; task returned to the pool.
+
+Their IDs stay reserved; they will be formalised when their tasks are planned into a sprint.
+
+## Traceability Matrix
+
+| Req ID  | Design | Tests | Status   |
+|---------|--------|-------|----------|
+| REQ-001 | —      | —     | approved |
+| REQ-002 | —      | —     | approved |
+| REQ-004 | —      | —     | approved |
+
+## Quality Coverage Matrix
+
+_Results of the ISO 25010-inspired quality assurance checklist (Step 7 of `/gse:reqs`)._
+
+| Quality Dimension | Covered? | Requirements | Gaps / Deferred |
+|-------------------|----------|--------------|-----------------|
+| Functionality     | Yes      | REQ-001, REQ-002, REQ-004 | — |
+| Reliability       | Partial  | REQ-002      | full reliability NFR deferred (REQ-005 → pool) |
+| Error handling    | Yes      | REQ-002, REQ-004 | — |
+| Usability         | Partial  | REQ-001, REQ-002 (messages, `role="alert"`) | — |
+| Performance       | No       | —            | not requested; small local app |
+| Security          | No       | —            | not applicable (local data, no server) |
+| Maintainability   | No       | —            | test-strengthening deferred (TASK-005 → pool) |
+| Accessibility     | No       | —            | deferred; error announcements covered incidentally |
+| Compatibility     | No       | —            | secure-context fallback deferred (TASK-003 → pool) |
+
+## Open Questions
+
+_Questions needing resolution before these requirements are finalised. Structured entries are auto-consumed by the activity-entry scan (spec P6)._
+
+- **OQ-001** — REQ-002: how is a storage failure detected, and where does the message live (which component)?
+  - resolves_in: DESIGN
+  - impact: architectural
+  - status: pending
+  - raised_at: REQ-002
+  - resolved_at: ""
+  - resolved_in: ""
+  - answer: ""
+  - answered_by: ""
+  - confidence: ""
+  - traces: []
+
+- **OQ-002** — REQ-001: what exactly is the accepted date rule (regular expression plus calendar validity)?
+  - resolves_in: DESIGN
+  - impact: behavioral
+  - status: pending
+  - raised_at: REQ-001
+  - resolved_at: ""
+  - resolved_in: ""
+  - answer: ""
+  - answered_by: ""
+  - confidence: ""
+  - traces: []
+
+- **OQ-003** — REQ-004: what does the friendly screen say, and how is it wired (React Router `errorElement`)?
+  - resolves_in: DESIGN
+  - impact: behavioral
+  - status: pending
+  - raised_at: REQ-004
+  - resolved_at: ""
+  - resolved_in: ""
+  - answer: ""
+  - answered_by: ""
+  - confidence: ""
+  - traces: []

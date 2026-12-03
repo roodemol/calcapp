@@ -7,7 +7,7 @@ id: PLN-001
 sprint: 1
 mode: full
 status: active
-goal: "v0.1 polish: close the deferred review findings and set one measurable quality goal."
+goal: "v0.1 polish (revised): harden input handling and error handling."
 
 tasks:
   - id: TASK-001
@@ -18,27 +18,15 @@ tasks:
     order: 2
     complexity: 2
     branch: gse/sprint-01/feat/storage-error-guard
-  - id: TASK-003
+  - id: TASK-004
     order: 3
     complexity: 1
-    branch: gse/sprint-01/feat/safe-expense-id
-  - id: TASK-004
-    order: 4
-    complexity: 1
     branch: gse/sprint-01/feat/error-screen
-  - id: TASK-005
-    order: 5
-    complexity: 2
-    branch: gse/sprint-01/test/strengthen-tests
-  - id: TASK-006
-    order: 6
-    complexity: 2
-    branch: gse/sprint-01/docs/quality-goal
 
 budget:
-  total: 10
+  total: 5          # sum of selected task complexity; ceiling is 10 (config.yaml complexity.budget_per_sprint)
   consumed: 0
-  remaining: 10
+  remaining: 5
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -52,16 +40,23 @@ workflow:
     - activity: plan
       completed_at: "2026-12-03T15:30:00+01:00"
       notes: "Sprint 1 planned: 6 tasks, 10/10 points; goal = v0.1 polish"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-03T15:45:00+01:00"
+      notes: "3 functional REQs (REQ-001, REQ-002, REQ-004); sprint trimmed to TASK-001/002/004"
+  active: design
+  pending: [preview, tests, produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T15:30:00+01:00"
-  scope_changes: []
+  last_evaluated: "2026-12-03T15:45:00+01:00"
+  scope_changes:
+    - timestamp: "2026-12-03T15:45:00+01:00"
+      trigger: tactical-replan
+      description: "Sprint trimmed from 6 to 3 tasks (kept TASK-001, TASK-002, TASK-004); TASK-003, TASK-005 and TASK-006 returned to the backlog pool"
+      budget_impact: "-5 pts"
   alerts: []
 
 risks: []
 
 created: "2026-12-03T15:30:00+01:00"
-updated: "2026-12-03T15:30:00+01:00"
+updated: "2026-12-03T15:45:00+01:00"

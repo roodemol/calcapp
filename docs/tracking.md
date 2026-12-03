@@ -44,9 +44,9 @@ Rule of the course: **at least one change or one refusal per activity**. A Gate 
 
 | Gate | What GSE-One proposed | My answers to the 3 questions | My change (split, reorder or remove a task) |
 |---|---|---|---|
-| Sprint plan | | | |
+| Sprint plan | 6 items, 10/10 points, goal "v0.1 polish" | _to record_ | Removed 3 tasks (safe-id, test-strengthening, quality goal); kept the 3 that form the reliability story (dates, storage guard, error screen) |
 
-Tasks in `.gse/plan.yaml`: ___ — complexity points: ___
+Tasks in `.gse/plan.yaml`: TASK-001, TASK-002, TASK-004 — complexity points: 5
 
 ### Exercise — Requirements and design
 
