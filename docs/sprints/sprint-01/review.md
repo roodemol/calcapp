@@ -251,11 +251,4 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-040 | LOW | ✅ Fixed (commit `fix: compute daysInMonth arithmetically`) — arithmetic leap rule, no `Date` remapping; TST-021 boundary test added |
 | RVW-037 | LOW | ✅ Fixed (commit `fix: generate expense ids…; memoise Home`) — derived values memoised |
 | RVW-044 | LOW | ✅ Fixed (same commit) — `generateId()` falls back without a secure context; also delivers REQ-003/TASK-003 |
-| RVW-014 | MEDIUM | **Open** — link validation message to field |
-| RVW-015 | MEDIUM | **Open** — implement TST-026 |
-| RVW-016 | MEDIUM | **Open** — implement TST-030 |
-| RVW-017 | MEDIUM | **Open** — implement/retire TST-014 |
-| RVW-018 | MEDIUM | **Open** — extend TST-011 |
-| RVW-019 | MEDIUM | **Open** — extend TST-025 |
-| RVW-020 | MEDIUM | **Open** — reconcile branch artefacts before DELIVER |
 
