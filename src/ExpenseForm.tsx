@@ -103,7 +103,12 @@ export default function ExpenseForm({ onAdd }: Props) {
           <select
             value={year}
             aria-invalid={ariaInvalid('date')}
-            onChange={(event) => setYear(event.target.value)}
+            onChange={(event) => {
+              setYear(event.target.value)
+              // The previously chosen day may not exist in the new year (e.g. 29 Feb),
+              // so re-sync it exactly as the month handler does.
+              setDay('')
+            }}
           >
             <option value="">—</option>
             {YEARS.map((value) => (

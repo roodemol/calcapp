@@ -60,3 +60,25 @@ describe('TST-022 an empty date is refused with a visible message', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/date/i)
   })
 })
+
+// RVW-013 regression — changing the year must re-sync the day, so a phantom
+// "29 February" cannot linger after switching to a common year.
+describe('TST-013 the day re-syncs when the year changes', () => {
+  it('does not keep 29 February after switching to a common year', () => {
+    const onAdd = vi.fn()
+    render(<ExpenseForm onAdd={onAdd} />)
+
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2024' } })
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '2' } })
+    fireEvent.change(screen.getByLabelText('Day'), { target: { value: '29' } })
+
+    // 2024 (leap) → 2026 (common): the day list stops at 28, so the day must be re-synced.
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2026' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(onAdd).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent(/date is required/i)
+  })
+})
