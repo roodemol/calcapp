@@ -44,6 +44,18 @@ describe('TST-018 the date controls are accessible', () => {
     expect(screen.getByLabelText('Month')).toBeInTheDocument()
     expect(screen.getByLabelText('Day')).toBeInTheDocument()
   })
+
+  it('orders the three controls year → month → day (RVW-021)', () => {
+    render(<ExpenseForm onAdd={vi.fn()} />)
+
+    const year = screen.getByLabelText('Year')
+    const month = screen.getByLabelText('Month')
+    const day = screen.getByLabelText('Day')
+
+    // DOM order is the tab order: year before month before day.
+    expect(year.compareDocumentPosition(month) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(month.compareDocumentPosition(day) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
 })
 
 describe('TST-022 an empty date is refused with a visible message', () => {

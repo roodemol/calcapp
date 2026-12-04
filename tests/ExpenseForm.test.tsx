@@ -37,7 +37,7 @@ describe('ExpenseForm', () => {
 
   // Submitting an invalid form must say what is wrong: doing nothing at all is
   // the worst possible answer to a click on Add.
-  it('reports the first offending field instead of submitting', () => {
+  it('TST-023 reports the first offending field instead of submitting', () => {
     const onAdd = vi.fn()
     render(<ExpenseForm onAdd={onAdd} />)
 

@@ -5,10 +5,10 @@ import Home from '../src/pages/Home'
 import { routes } from '../src/App'
 import { loadExpenses, STORAGE_KEY } from '../src/storage'
 import type { Expense } from '../src/storage'
-import { formatAmount, monthTotal } from '../src/money'
 
 // REQ-101 — the app must stay correct with a large history (customers accumulate
 // expenses). These guard against "works with 3 items, breaks with many".
+// The clock is frozen at 2026-06-15 (tests/setup.ts), so "this month" is 2026-06.
 
 function currentMonth(): string {
   const now = new Date()
@@ -30,19 +30,18 @@ function seed(count: number): Expense[] {
 
 describe('TST-027 the dashboard handles 1,000 expenses', () => {
   it('lists them all and shows the correct monthly total', () => {
-    const rows = seed(1000)
+    seed(1000)
 
     render(<Home />)
 
     expect(screen.getAllByRole('listitem')).toHaveLength(1000)
-    expect(
-      screen.getByText(`Total: ${formatAmount(monthTotal(rows, currentMonth()))}`),
-    ).toBeInTheDocument()
+    // A literal expectation decoupled from the production helpers (RVW-046): 1000 × 1.5 = 1500.00 €
+    expect(screen.getByText('Total: 1500.00 €')).toBeInTheDocument()
   })
 })
 
 describe('TST-028 adding an expense when 1,000 already exist', () => {
-  it('appends one more (1,001) via the read-before-write path', () => {
+  it('appends one more (1,001) and updates the dashboard total', () => {
     seed(1000)
     const router = createMemoryRouter(routes, { initialEntries: ['/add'] })
     render(
@@ -53,11 +52,17 @@ describe('TST-028 adding an expense when 1,000 already exist', () => {
 
     fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
     fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2026' } })
-    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '11' } })
+    fireEvent.change(screen.getByLabelText('Year'), {
+      target: { value: String(new Date().getFullYear()) },
+    })
+    fireEvent.change(screen.getByLabelText('Month'), {
+      target: { value: String(new Date().getMonth() + 1) },
+    })
     fireEvent.change(screen.getByLabelText('Day'), { target: { value: '10' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(loadExpenses()).toHaveLength(1001)
+    // RVW-021: the total updated too — 1500.00 + 42.50 = 1542.50 €
+    expect(screen.getByText('Total: 1542.50 €')).toBeInTheDocument()
   })
 })

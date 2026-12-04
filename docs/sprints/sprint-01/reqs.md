@@ -79,7 +79,7 @@ gse:
 - **Acceptance Criteria:**
   1. Given 1,000 stored expenses, when the dashboard loads, then all are listed and the **monthly total is correct**, with no error.
   2. Given 1,000 stored expenses, when the user adds another, then it is **appended** (1,001 stored) and the total updates.
-  3. *(Soft)* the dashboard renders within a **generous** budget (informational, not a hard failure — the test environment is not a real browser).
+  3. *(Soft / non-blocking)* the dashboard renders 1,000 rows in **under 1 second** on the reference machine — recorded as an **informational observation only**, never a hard failure (the test environment is not a real browser; see `test-strategy.md` §TST-027). *(Reworded per RVW-041 — the previous "generous budget" was not measurable.)*
 - **Traces:** derives_from (TASK-008) | tested_by (TST-027, TST-028)
 
 > **Added 2026-12-04 (DEC-008).** The reliability NFR drafted as REQ-005 stays in the pool;

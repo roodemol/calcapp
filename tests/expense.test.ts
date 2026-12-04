@@ -25,7 +25,7 @@ describe('validateExpense', () => {
     })
   })
 
-  it.each([0, -1, 'abc'])('rejects the amount %j', (amount) => {
+  it.each([0, -1, 'abc'])('TST-024 rejects the amount %j', (amount) => {
     const result = validateExpense({ amount, category: 'Food', date: '2026-11-10' })
 
     expect(result.ok).toBe(false)
@@ -123,7 +123,7 @@ describe('TST-021 leap-year date rule', () => {
 
 // TST-004 — validation always returns a result, it never throws
 describe('TST-004 validateExpense never throws', () => {
-  it.each([undefined, null, {}, { amount: 'abc' }, { date: undefined }])(
+  it.each([undefined, null, {}, { amount: 'abc' }, { date: undefined }, { date: 123 }])(
     'returns a failure result for %j',
     (input) => {
       expect(() => validateExpense(input as never)).not.toThrow()

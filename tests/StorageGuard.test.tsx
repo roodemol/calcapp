@@ -37,8 +37,10 @@ describe('TST-010 a failed save keeps the expense and stays on the form', () => 
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent(/save|could not/i)
-    // still on the form, with the entered values kept
+    // still on the form, with the entered values kept (RVW-021: it did not navigate away)
     expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+    expect(screen.getByRole('heading', { name: 'Add Expense' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'CalcApp' })).not.toBeInTheDocument()
   })
 })
 
@@ -57,6 +59,26 @@ describe('TST-011 a failed read shows a distinct error state', () => {
     expect(screen.getByText('Total: —')).toBeInTheDocument()
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
     expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
+  })
+
+  // RVW-023: the "Try again" recovery path — storage comes back, the user retries.
+  it('recovers the list when storage comes back and the user retries', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([{ id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' }]),
+    )
+    const getItem = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+
+    render(<Home />)
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+
+    getItem.mockRestore() // storage recovers
+    fireEvent.click(screen.getByRole('button', { name: /try again/i }))
+
+    expect(screen.getByText(/Food/)).toBeInTheDocument()
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })
 
