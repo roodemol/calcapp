@@ -113,7 +113,7 @@ ExpenseForm (amount, category, date selects + message) ──> expense.ts
   - `saveExpenses(list) → void` *(unchanged; **throws** when the write fails)*
   - Errors: read failure is reported as `{ ok: false }`; write failure propagates to the caller
   - Invariants: the add flow must not write when `readExpenses()` reports failure (no overwrite of unreadable data)
-  - Invariants: the read guard checks **renderability only** — it stays intentionally lenient so a stored row is never silently dropped (a dropped row would be lost on the next save). New writes are validated by the date rule, so a malformed date can no longer be created. _(Security note LOW-1.)_
+  - Invariants: the read guard keeps the rows it can render and **drops the ones it cannot** (a non-positive amount, an unknown category, a blank date) — so a malformed row never reaches, and crashes, the dashboard. Consequence: such a row is dropped on read and does not survive the next write; this is acceptable because the app no longer creates malformed rows (the write rule validates first). Protection against losing **unreadable** data is separate: an unreadable blob is reported as `{ ok: false }` and never overwritten (`DEC-009`). _(Reworded per RVW-042 — the previous "a stored row is never dropped" claim did not match the code.)_
 
 ### Interface: ErrorScreen (UI)
 
@@ -164,7 +164,7 @@ _Appended by `/gse:design` Step 5.5 — design-time security pass (LOW findings 
 
 **Threat model:** single user, own machine, purely client-side — no server, no authentication, no network calls, no secrets. There is no trust boundary to cross.
 
-- **LOW-1 — read guard vs. new write rule (data integrity).** DES-002 tightens the *write* path; the *read* guard stays lenient by design (see the storage interface contract). Resolved: the guard checks renderability only, so a stored row is never dropped; the stale "mirrors the write contract" wording is superseded by this note.
+- **LOW-1 — read guard vs. new write rule (data integrity).** DES-002 tightens the *write* path; the *read* guard keeps the rows it can render and **drops the rows it cannot** (non-positive amount, unknown category, blank date), so a bad row never reaches — and crashes — the dashboard. Consequence: a malformed row is dropped on read and does not survive the next write. This is acceptable because the app no longer **creates** malformed rows (the write rule validates first), and genuinely **unreadable** data is protected separately — `readExpenses()` reports `{ ok: false }` and the write is refused (`DEC-009`). _(Reworded per RVW-042: the previous "a stored row is never dropped" claim contradicted the code.)_
 - **LOW-2 — ErrorScreen must not expose internals.** Resolved in the interface contract: the screen renders a fixed static message and never interpolates the router error object.
 - **LOW-3 — supply chain (accepted).** The one risk that genuinely fits this threat model is a compromised npm dependency or browser extension reading `calcapp.expenses`. Mitigation: no new runtime dependency (see Technology Choices), lockfile + `npm ci`, and the `npm audit` check at `/gse:go`.
 - **LOW-4 — no Content-Security-Policy (deferred).** Negligible for a local personal app; noted as a backlog hardening item should the app ever be deployed (`/gse:deploy`).
