@@ -81,194 +81,54 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # the ledger bounded in size while preserving historical signal.
 workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
   - axis: profile_calibration
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "No divergence from the declared HUG profile."
-    evidence: "profile_drift_signals empty"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Behaviour consistent with the declared beginner/collaborative profile; active pushback throughout (repeated Discuss, a reframed proposal). No drift."
+    severity_trend: stable
+    count_raw_entries: 3
   - axis: sprint_velocity
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "No velocity/stall signal — sprint 1, budget 5 pts, 0 consumed; insufficient history (needs >=3 sprints)."
-    evidence: "sessions_without_progress=0; TASK-001/002/004 progressed open->planned"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Sprint 1 delivered 6/6 points; no velocity trend yet (needs >= 3 sprints). Budget fully consumed, sprint complete."
+    severity_trend: stable
+    count_raw_entries: 3
   - axis: workflow_health
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "Canonical sequence collect->assess->plan->reqs->design->preview; no skipped activities."
-    evidence: "workflow.skipped=[]; 6->3 task trim already recorded in coherence.scope_changes"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Canonical sequence collect->...->deliver; no activities skipped. DEC-007/008 travelled the cross-cutting design path."
+    severity_trend: stable
+    count_raw_entries: 3
   - axis: quality_trends
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "No trend possible pre-PRODUCE — no test evidence, no review findings, health not yet computed."
-    evidence: "all test_evidence.status=absent; review.md absent; health.last_computed empty"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "First sprint baseline: 46 review findings raised and resolved, 95/95 tests, 98.1% coverage — no escaped defects."
+    severity_trend: improving
+    count_raw_entries: 3
   - axis: engagement_pattern
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "No acceptance or dismissal streak near threshold (beginner=3)."
-    evidence: "consecutive_acceptances=0; pushback_dismissed=0"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Healthy engagement — the user challenged the agent (chose Discuss repeatedly; refused then reframed RVW-044). P16 counters stayed at 0; no complaisance."
+    severity_trend: stable
+    count_raw_entries: 3
   - axis: process_deviation
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "No activity bypassed; every completed activity is on the expected path."
-    evidence: "workflow.skipped=[]; single sprint, no deviation history"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Main deviation theme: the worktree strategy split GSE-One state from task code, causing stale artefacts (RVW-020), coverage noise and guardrail false-positives."
+    severity_trend: degrading
+    count_raw_entries: 3
   - axis: sustainability
-    moment: "activity_start:/gse:go"
-    decision: skip
-    observation: "Session cadence normal; 5-pt sprint below guidance bands, expected for a first sprint."
-    evidence: "one pause/resume boundary (2026-12-03 -> 2026-12-04); no anomaly"
-    severity: info
-    timestamp: "2026-12-04T10:07:49+01:00"
     sprint: 1
-    summarized: false
-  - axis: profile_calibration
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "No divergence from the declared profile; high engagement is consistent with a curious learner."
-    evidence: "profile_drift_signals empty; single activity"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: sprint_velocity
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "No velocity trend possible pre-PRODUCE (sprint 1, budget 0/5 consumed)."
-    evidence: "plan.yaml.budget consumed=0; 1 sprint of history"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: workflow_health
-    moment: "activity_close:/gse:preview"
-    decision: advise
-    observation: "DEC-007 widened TASK-001 (native date field -> three synced dropdowns + days-in-month helper) while the task stays estimated at 2 pts. Handling was correct (cross-cutting design path; REQ-001 amended; DES-004; scope_changes logged 0-pt). No action now; revisit with /gse:plan --tactical if PRODUCE exceeds the estimate."
-    evidence: "TASK-001 complexity unchanged at 2; DEC-007 tier Gate; budget 5 pts, consumed 0"
-    severity: low
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: quality_trends
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "No trend computable pre-PRODUCE (no test evidence, no review findings)."
-    evidence: "test_evidence.status=absent; review.md absent; health.last_computed empty"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: engagement_pattern
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "Healthy engagement — multiple Discuss turns, an independent source-check, a user-driven scope change; no acceptance streak near threshold."
-    evidence: "consecutive_acceptances=0; pushback_dismissed=0"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: process_deviation
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "No activity bypassed; DEC-007 used the cross-cutting design path; TASK-007 parked in the pool rather than forced into the sprint."
-    evidence: "workflow.skipped=[]; TASK-007 sprint=null, origin=user; DEC-007 activity=/gse:preview"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: sustainability
-    moment: "activity_close:/gse:preview"
-    decision: skip
-    observation: "Session cadence normal; deliberate 5-pt sprint after the REQS-time trim — no fatigue signal."
-    evidence: "pause_checkpoint 2026-12-03-1658; plan trimmed 10->5 pts"
-    severity: info
-    timestamp: "2026-12-04T10:40:00+01:00"
-    sprint: 1
-    summarized: false
-  - axis: sprint_velocity
-    moment: "/gse:pause"
-    decision: advise
-    observation: "TASK-001's scope widened beyond its frozen 2-pt estimate (DEC-007 dropdowns + days-in-month helper; TESTS added leap-year/month-length/malformed-value + role=alert commitments). Re-estimate via /gse:plan --tactical, or let PRODUCE confirm."
-    evidence: "TASK-001 complexity=2; 20 TST incl. date edge cases; budget 5 pts / 0 consumed"
-    severity: medium
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: sustainability
-    moment: "/gse:pause"
-    decision: advise
-    observation: "Dense but well-bounded session (3 activities in ~1h incl. a Gate design change and a test-plan extension); natural low-fatigue pause. Resume by starting PRODUCE on TASK-001."
-    evidence: "activity_history: preview+tests 10:07-11:05; sprint 5 pts; 0/5 consumed"
-    severity: low
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: profile_calibration
-    moment: "/gse:pause"
-    decision: skip
-    observation: "Behaviour consistent with declared profile (beginner + collaborative): several Discuss turns, an independent source-check, a user-driven scope change."
-    evidence: "profile_drift_signals = {}"
-    severity: info
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: workflow_health
-    moment: "/gse:pause"
-    decision: skip
-    observation: "Canonical sequence; no skipped activities; DEC-007 via the cross-cutting design path; TASK-007 parked in pool."
-    evidence: "workflow.skipped=[]; coherence.scope_changes preview-gate 0 pts"
-    severity: info
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: quality_trends
-    moment: "/gse:pause"
-    decision: skip
-    observation: "No trend computable pre-PRODUCE; user-run suite 41 tests pass / 98.63% statements is a strong baseline but a single data point."
-    evidence: "test_evidence.status=absent; review.md absent"
-    severity: info
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: engagement_pattern
-    moment: "/gse:pause"
-    decision: skip
-    observation: "No complaisance signal — active pushback throughout; no acceptance streak near threshold."
-    evidence: "consecutive_acceptances=0; pushback_dismissed=0"
-    severity: info
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
-  - axis: process_deviation
-    moment: "/gse:pause"
-    decision: skip
-    observation: "No activity bypassed or re-run out of sequence; TASK-007 kept in the pool per protocol."
-    evidence: "workflow.skipped=[]; single sprint"
-    severity: info
-    timestamp: "2026-12-04T11:05:41+01:00"
-    sprint: 1
-    summarized: false
+    summarized: true
+    timestamp: "2026-12-04T15:30:00+01:00"
+    summary_text: "Dense multi-hour session across analysis, build, review and fix; natural pause points. Sprint sized 5-6 pts (below guidance bands) — appropriate for a first sprint."
+    severity_trend: stable
+    count_raw_entries: 3
 
 last_activity: "/gse:fix"              # e.g., /gse:produce
 last_activity_timestamp: "2026-12-04T14:25:00+01:00"  # ISO 8601 timestamp

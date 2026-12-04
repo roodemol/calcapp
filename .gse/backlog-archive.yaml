@@ -1,0 +1,171 @@
+# GSE-One Backlog Archive
+# Delivered tasks moved here by /gse:compound Step 5 (backlog compaction).
+# Read-only history — the living backlog is .gse/backlog.yaml.
+
+items:
+- id: TASK-001
+  title: Prevent invalid expense dates with synced date dropdowns
+  description: Only emptiness is checked, so non-ISO or impossible dates reach storage
+    and are silently dropped from the total (RVW-4); the date is also stored untrimmed
+    (RVW-3). Per DEC-007, replace the single date field with three synced dropdowns
+    (year/month/day) so an impossible date cannot be chosen; keep validateExpense
+    as a backstop.
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 2
+  traces:
+    implements:
+    - REQ-001
+    derives_from:
+    - DEC-007
+  acceptance_criteria: Choosing a month/year offers only the real days for that month
+    (no 31 February; leap years correct); the value is stored as YYYY-MM-DD; a malformed
+    value that ever reaches validation is rejected with a message naming the field
+    (role=alert); existing storage round-trip tests still pass.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-04T15:20:00+01:00'
+  completed_at: '2026-12-04T15:10:00+01:00'
+  origin: review
+  origin_ref: RVW-3, RVW-4
+  git:
+    branch: gse/sprint-01/feat/expense-dates
+    branch_status: deleted
+    worktree: .worktrees/sprint-01-feat-expense-dates
+    worktree_status: removed
+    last_commit: 95e77f7
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-001
+    timestamp: '2026-12-04T12:10:00+01:00'
+    pass_rate: 64/64
+    code_coverage: 99.01
+    summary: 18 new date-rule checks pass; full suite 64/64; coverage 99.01% statements
+      (min 60%)
+  created: '2026-12-03T15:10:00+01:00'
+  updated: '2026-12-04T12:10:00+01:00'
+- id: TASK-002
+  title: Guard browser-storage access against errors (read, add-write, delete-write)
+  description: "getItem/setItem and the delete write are unguarded; a storage error\
+    \ in the add flow throws before navigating home and loses the expense (RVW-5),\
+    \ and a storage error on delete would crash the dashboard (found during TESTS\
+    \ \u2014 DEC-008)."
+  artefact_type: code
+  sprint: 1
+  priority: must
+  complexity: 2
+  traces:
+    implements:
+    - REQ-002
+    derives_from:
+    - DEC-008
+  acceptance_criteria: 'If the browser''s storage throws on read, on add-write or
+    on delete-write, the app shows a message instead of crashing: the add flow keeps
+    the entry on screen, and a failed delete keeps the list consistent.'
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-04T15:20:00+01:00'
+  completed_at: '2026-12-04T15:10:00+01:00'
+  origin: review
+  origin_ref: RVW-5
+  git:
+    branch: gse/sprint-01/feat/storage-error-guard
+    branch_status: deleted
+    worktree: .worktrees/sprint-01-feat-storage-error-guard
+    worktree_status: removed
+    last_commit: 3ff30f0
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-002
+    timestamp: '2026-12-04T12:22:00+01:00'
+    pass_rate: 76/76
+    code_coverage: 98.42
+    summary: 11 new storage-guard checks pass; full suite 76/76; coverage 98.42% statements
+      (min 60%)
+  created: '2026-12-03T15:10:00+01:00'
+  updated: '2026-12-04T12:22:00+01:00'
+- id: TASK-004
+  title: Show a friendly error screen for unknown paths
+  description: No errorElement is configured, so unknown paths and render errors show
+    the default error screen or a blank page (RVW-11).
+  artefact_type: code
+  sprint: 1
+  priority: should
+  complexity: 1
+  traces:
+    implements:
+    - REQ-004
+    derives_from: []
+  acceptance_criteria: Visiting an unknown path shows a friendly page with a link
+    back home, not a blank screen.
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-04T15:20:00+01:00'
+  completed_at: '2026-12-04T12:50:00+01:00'
+  origin: review
+  origin_ref: RVW-11
+  git:
+    branch: gse/sprint-01/feat/error-screen
+    branch_status: deleted
+    worktree: .worktrees/sprint-01-feat-error-screen
+    worktree_status: removed
+    last_commit: 844839e
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-003
+    timestamp: '2026-12-04T12:30:00+01:00'
+    pass_rate: 80/80
+    code_coverage: 98.48
+    summary: 4 new error-screen checks pass; full suite 80/80; coverage 98.48% statements
+      (min 60%)
+  created: '2026-12-03T15:10:00+01:00'
+  updated: '2026-12-04T12:30:00+01:00'
+- id: TASK-008
+  title: 'Scale coverage: verify the app with 1,000+ expenses'
+  description: "Add performance/scale tests (TST-027, TST-028) proving the dashboard\
+    \ lists 1,000 expenses with a correct total, and that adding one more works \u2014\
+    \ REQ-101. Raised during the sprint-1 TESTS discussion (customers accumulate expenses\
+    \ over time)."
+  artefact_type: test
+  sprint: 1
+  priority: should
+  complexity: 1
+  traces:
+    implements:
+    - REQ-101
+    derives_from:
+    - DEC-008
+  acceptance_criteria: 'TST-027 and TST-028 exist and pass: with 1,000 stored expenses
+    the dashboard lists them with the correct monthly total, and adding one more appends
+    it (1,001).'
+  status: delivered
+  requires_review: true
+  delivered_at: '2026-12-04T15:20:00+01:00'
+  completed_at: '2026-12-04T15:10:00+01:00'
+  origin: user
+  origin_ref: "TESTS discussion \u2014 1,000-expense scale (sprint 1)"
+  git:
+    branch: gse/sprint-01/test/scale
+    branch_status: deleted
+    worktree: .worktrees/sprint-01-test-scale
+    worktree_status: removed
+    last_commit: b58defd
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: pass
+    campaign_ref: TCP-004
+    timestamp: '2026-12-04T12:31:00+01:00'
+    pass_rate: 82/82
+    code_coverage: 98.48
+    summary: 2 new scale checks pass; full suite 82/82; coverage 98.48% statements
+      (min 60%)
+  created: '2026-12-04T11:20:00+01:00'
+  updated: '2026-12-04T12:31:00+01:00'
