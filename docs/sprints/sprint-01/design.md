@@ -7,7 +7,7 @@ gse:
     derives_from: [TASK-001, TASK-002, TASK-004]
     implements: [REQ-001, REQ-002, REQ-004]
     tested_by: []
-    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007]
+    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007, DEC-008]
   status: approved
   created: "2026-12-03"
   updated: "2026-12-04"
@@ -108,11 +108,14 @@ ExpenseForm (amount, category, date selects + message) ──> expense.ts
 - **Provider:** `src/storage.ts`
 - **Consumer:** `AddExpense`, `Home`
 - **Contract:**
-  - `readExpenses() → { ok: true; expenses: Expense[] } | { ok: false }` *(new)*
+  - `readExpenses() → { ok: true; expenses: Expense[] } | { ok: false }` *(new)* — `{ ok: false }`
+    when the blob is unreadable (`getItem` throws, unparseable JSON, or a non-array root);
+    `{ ok: true, expenses: [] }` **only** when nothing is stored (`null`). A valid array keeps good
+    rows and drops malformed ones. *(DEC-009)*
   - `loadExpenses() → Expense[]` *(unchanged; returns `[]` on any failure — a thin wrapper over `readExpenses()`)*
   - `saveExpenses(list) → void` *(unchanged; **throws** when the write fails)*
   - Errors: read failure is reported as `{ ok: false }`; write failure propagates to the caller
-  - Invariants: the add flow must not write when `readExpenses()` reports failure (no overwrite of unreadable data)
+  - Invariants: **neither the add flow nor the delete flow may write when `readExpenses()` reports failure** — a failed delete must not crash and must not leave the screen out of sync with storage *(DEC-008)*
   - Invariants: the read guard keeps the rows it can render and **drops the ones it cannot** (a non-positive amount, an unknown category, a blank date) — so a malformed row never reaches, and crashes, the dashboard. Consequence: such a row is dropped on read and does not survive the next write; this is acceptable because the app no longer creates malformed rows (the write rule validates first). Protection against losing **unreadable** data is separate: an unreadable blob is reported as `{ ok: false }` and never overwritten (`DEC-009`). _(Reworded per RVW-042 — the previous "a stored row is never dropped" claim did not match the code.)_
 
 ### Interface: ErrorScreen (UI)
