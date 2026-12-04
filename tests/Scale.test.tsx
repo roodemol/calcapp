@@ -4,6 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import Home from '../src/pages/Home'
 import { routes } from '../src/App'
 import { loadExpenses, STORAGE_KEY } from '../src/storage'
+import type { Expense } from '../src/storage'
 import { formatAmount, monthTotal } from '../src/money'
 
 // REQ-101 — the app must stay correct with a large history (customers accumulate
@@ -14,10 +15,10 @@ function currentMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
-function seed(count: number) {
+function seed(count: number): Expense[] {
   // Dated in the *current* month, so the dashboard's monthly total includes them.
   const date = `${currentMonth()}-10`
-  const rows = Array.from({ length: count }, (_, index) => ({
+  const rows: Expense[] = Array.from({ length: count }, (_, index) => ({
     id: `id-${index}`,
     amount: 1.5,
     category: 'Food',
