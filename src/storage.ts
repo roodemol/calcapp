@@ -8,6 +8,10 @@ export const STORAGE_KEY = 'calcapp.expenses'
 // guard mirrors the write contract rather than inventing a stricter one.
 export type Expense = ExpenseDraft & { id?: string }
 
+// The result of reading storage: success with a list, or failure. Unreadable data
+// is reported as failure — never as "empty" — so the caller cannot overwrite it.
+export type ReadResult = { ok: true; expenses: Expense[] } | { ok: false }
+
 // Mirrors the rules validateExpense applies on the way in. The dashboard spreads,
 // sorts and formats whatever comes back, so a row it cannot handle is dropped
 // instead of being passed on to crash the render.
@@ -27,22 +31,38 @@ function isStoredExpense(value: unknown): value is Expense {
   )
 }
 
-export function saveExpenses(expenses: readonly ExpenseDraft[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
-}
+// Read the stored expenses without throwing. Unreadable data — a thrown getItem,
+// unparseable JSON, or a non-array — is reported as `{ ok: false }` so the add and
+// delete flows refuse to overwrite data they could not read (DEC-004, DEC-009).
+// A valid array keeps its good rows and drops the malformed ones.
+export function readExpenses(): ReadResult {
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return { ok: false }
+  }
 
-export function loadExpenses(): Expense[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
-  if (raw === null) return []
+  if (raw === null) return { ok: true, expenses: [] }
 
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
   } catch {
-    return []
+    return { ok: false }
   }
 
-  if (!Array.isArray(parsed)) return []
+  if (!Array.isArray(parsed)) return { ok: false }
 
-  return parsed.filter(isStoredExpense)
+  return { ok: true, expenses: parsed.filter(isStoredExpense) }
+}
+
+// Best-effort read kept for callers that only need a list: `[]` on any failure.
+export function loadExpenses(): Expense[] {
+  const result = readExpenses()
+  return result.ok ? result.expenses : []
+}
+
+export function saveExpenses(expenses: readonly ExpenseDraft[]): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
 }

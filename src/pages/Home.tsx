@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { formatAmount, monthTotal } from '../money'
-import { loadExpenses, saveExpenses } from '../storage'
-import type { Expense } from '../storage'
+import { readExpenses, saveExpenses } from '../storage'
+import type { ReadResult } from '../storage'
 
 // "This month" is the current calendar month in local time, matching the dates
 // read from the date input.
@@ -11,7 +11,27 @@ function currentMonth(): string {
 }
 
 export default function Home() {
-  const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
+  const [result, setResult] = useState<ReadResult>(() => readExpenses())
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  // A read failure is a *distinct* state: warn, show no total, and never claim
+  // "no expenses" (which would look like data loss — UX-001).
+  if (!result.ok) {
+    return (
+      <main className="app">
+        <h1>CalcApp</h1>
+        <p>Total: —</p>
+        <p role="alert">
+          Could not read your saved expenses. Your data is still in the browser — please try again.
+        </p>
+        <button type="button" onClick={() => setResult(readExpenses())}>
+          Try again
+        </button>
+      </main>
+    )
+  }
+
+  const expenses = result.expenses
   const total = monthTotal(expenses, currentMonth())
   const newestFirst = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
 
@@ -22,14 +42,23 @@ export default function Home() {
     if (!window.confirm('Delete this expense?')) return
 
     const remaining = expenses.filter((expense) => expense.id !== id)
-    saveExpenses(remaining)
-    setExpenses(remaining)
+    try {
+      saveExpenses(remaining)
+    } catch {
+      // A failed delete must not crash the page or leave the list out of sync (DEC-008).
+      setDeleteError('Could not delete the expense — nothing was changed. Please try again.')
+      return
+    }
+
+    setDeleteError(null)
+    setResult({ ok: true, expenses: remaining })
   }
 
   return (
     <main className="app">
       <h1>CalcApp</h1>
       <p>Total: {formatAmount(total)}</p>
+      {deleteError !== null && <p role="alert">{deleteError}</p>}
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (
