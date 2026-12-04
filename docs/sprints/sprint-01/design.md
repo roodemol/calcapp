@@ -4,8 +4,8 @@ gse:
   sprint: 1
   branch: gse/sprint-01/integration
   traces:
-    derives_from: [TASK-001, TASK-002, TASK-004]
-    implements: [REQ-001, REQ-002, REQ-004]
+    derives_from: [TASK-001, TASK-002, TASK-004, TASK-008]
+    implements: [REQ-001, REQ-002, REQ-004, REQ-101]
     tested_by: []
     decided_by: [DEC-004, DEC-005, DEC-006, DEC-007, DEC-008]
   status: approved
@@ -61,7 +61,7 @@ introduced.
   3. Per-route error boundaries — *pro: fine-grained; con: more code than needed here.*
 - **Decision:** Option 1.
 - **Rationale:** satisfies both of REQ-004's acceptance criteria with a single mechanism.
-- **Trade-offs:** none significant.
+- **Trade-offs:** the `errorElement` replaces the catching route's element, so the **shared navigation is not shown** on the error screen — the "Back to Dashboard" link covers the way home. Accepted (recorded per RVW-045): a single-action landing is arguably cleaner than a nav with a second, redundant path.
 - **Implements:** REQ-004
 - **Status:** accepted
 - **Traces:** decided_by DEC-006
@@ -76,6 +76,7 @@ introduced.
 - **Decision:** Option 1.
 - **Rationale:** removes the invalid-date class of input entirely while preserving the stored `YYYY-MM-DD` format, so the dashboard, totals and existing storage tests are unaffected.
 - **Trade-offs:** more markup and a small days-in-month helper; three clicks instead of one. Accepted for the reliability gain.
+- **Year range (documented per RVW-038):** the Year dropdown is bounded to **the current year and the five before it** (`currentYear−5 … currentYear`) so it stays short. Consequence: a **future-dated** expense cannot be entered today — widen the range (e.g. add `currentYear+1`) if scheduled or pre-paid expenses are ever needed.
 - **Implements:** REQ-001
 - **Status:** accepted
 - **Traces:** decided_by DEC-007
@@ -99,6 +100,7 @@ ExpenseForm (amount, category, date selects + message) ──> expense.ts
 - **Consumer:** `ExpenseForm`, `AddExpense`, `storage.ts`
 - **Contract:**
   - Input: an `ExpenseDraft` (`{ amount, category, date }`) or an `unknown` value
+  - Helper exports: `daysInMonth(year, month) → number` (real days, leap-year aware); `composeDate(year, month, day) → string` (zero-padded `YYYY-MM-DD`) — consumed by `ExpenseForm` (DES-004). *(Added per RVW-025.)*
   - Output: `validateExpense(draft) → { ok: true } | { ok: false; field; message }`; `isCategory(value) → value is Category`
   - Errors: validation failures are returned, never thrown
   - Invariants: a date is accepted only when it matches `\d{4}-\d{2}-\d{2}` **and** is a real calendar date; the returned date is trimmed

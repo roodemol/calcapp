@@ -57,7 +57,8 @@ export function readExpenses(): ReadResult {
   return { ok: true, expenses: parsed.filter(isStoredExpense) }
 }
 
-// Best-effort read kept for callers that only need a list: `[]` on any failure.
+// Best-effort read kept for backward compatibility (the existing tests use it). New code
+// should prefer readExpenses(), which reports failure instead of returning []. (RVW-039)
 export function loadExpenses(): Expense[] {
   const result = readExpenses()
   return result.ok ? result.expenses : []

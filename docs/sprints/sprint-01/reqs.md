@@ -49,7 +49,7 @@ gse:
   1. Given storage fails when **writing**, when the user submits a valid expense, then the app stays on the form with the entered values intact and shows a message (`role="alert"`); it does not navigate away as if it succeeded.
   2. Given storage fails when **reading**, when the dashboard loads, then the app shows a **distinct error state** — a message (`role="alert"`) plus an empty list, with the total shown as `—` and **not** the normal "No expenses yet" reassurance, and a **Try again** control — instead of a blank screen or a false "no data" claim. *(Cites `preview.md §UX Notes UX-001`.)*
   3. Given storage fails when **deleting** an expense, when the user confirms the deletion, then the app shows a message (`role="alert"`) and keeps the list consistent — it neither crashes nor leaves the screen out of sync with storage.
-- **Traces:** derives_from (TASK-002) | tested_by (TST-010, TST-011, TST-012, TST-020, TST-025)
+- **Traces:** derives_from (TASK-002) | tested_by (TST-005, TST-010, TST-011, TST-012, TST-020, TST-025)
 
 > **Amended 2026-12-04 (DEC-008).** Criterion 3 was added — the storage guard must cover the
 > **delete** write path, not only the add flow. This closed a real gap: a failed delete could
