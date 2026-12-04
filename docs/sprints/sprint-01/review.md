@@ -227,6 +227,12 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-019 | MEDIUM | ✅ **Fixed** (commit `test: assert the failed-delete invariants`) — TST-025 now checks the row stays listed and storage is unchanged |
 | RVW-042 | MEDIUM | ✅ **Fixed** (commit `docs: correct the read-guard claim`) — design.md storage invariant + LOW-1 now state that malformed rows are dropped by design (matches DEC-009); unreadable data is protected separately |
 | RVW-020 | MEDIUM | ✅ **Fixed** (commit `docs: bring the sprint artefacts onto the branch`) — reqs.md / test-strategy.md / design.md / decisions.md / review.md / test-reports + GSE-One state are now on the branch tip, so DELIVER carries them |
+| RVW-021 | LOW | ✅ Fixed (commit `test: strengthen the six LOW test findings`) — TST-010/018/027/028 now assert the clauses they name |
+| RVW-022 | LOW | ✅ Fixed — clock frozen in `tests/setup.ts`; date-derived tests are deterministic |
+| RVW-023 | LOW | ✅ Fixed — TST-011 exercises "Try again"; TST-004 adds a non-string date case |
+| RVW-024 | LOW | ✅ Fixed — TST-023 / TST-024 markers added |
+| RVW-041 | LOW | ✅ Fixed — REQ-101 AC3 made measurable (under 1 s, informational) |
+| RVW-046 | LOW | ✅ Fixed — TST-027 asserts a literal total (1500.00 €), not the helpers |
 | RVW-014 | MEDIUM | **Open** — link validation message to field |
 | RVW-015 | MEDIUM | **Open** — implement TST-026 |
 | RVW-016 | MEDIUM | **Open** — implement TST-030 |
