@@ -239,6 +239,11 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-038 | LOW | ✅ Fixed — design.md DES-004 documents the Year dropdown range |
 | RVW-039 | LOW | ✅ Fixed — `loadExpenses()` marked backward-compat (prefer `readExpenses()`) |
 | RVW-045 | LOW | ✅ Fixed — design.md DES-003 records the nav-less error screen as accepted |
+| RVW-028 | LOW | ✅ Fixed (commit `feat: consistent, styled, accessible failure messages`) — `useDocumentTitle` per screen; nav uses `NavLink` (`aria-current`) |
+| RVW-029 | LOW | ✅ Fixed — `AlertMessage` moves focus to the warning on both the add flow and the dashboard |
+| RVW-030 | LOW | ✅ Fixed — one shared message template in `src/messages.ts` |
+| RVW-031 | LOW | ✅ Fixed — shared `.alert` styling (border + ⚠ cue, contrast ≥ 4.5:1) |
+| RVW-032 | LOW | ✅ Fixed — empty dropdown options labelled "Select year / month / day" |
 | RVW-014 | MEDIUM | **Open** — link validation message to field |
 | RVW-015 | MEDIUM | **Open** — implement TST-026 |
 | RVW-016 | MEDIUM | **Open** — implement TST-030 |
