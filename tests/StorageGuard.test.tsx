@@ -43,15 +43,20 @@ describe('TST-010 a failed save keeps the expense and stays on the form', () => 
 })
 
 describe('TST-011 a failed read shows a distinct error state', () => {
-  it('warns instead of claiming there are no expenses', () => {
+  it('warns, shows no total, no rows, and offers a retry', () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new Error('storage blocked')
     })
 
     render(<Home />)
 
+    // REQ-002 AC2: a message, a distinct error state, no false "no data" claim,
+    // an unknown (not zero) total, an empty list, and a way to recover.
     expect(screen.getByRole('alert')).toHaveTextContent(/read|could not/i)
     expect(screen.queryByText(/no expenses yet/i)).not.toBeInTheDocument()
+    expect(screen.getByText('Total: —')).toBeInTheDocument()
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0)
+    expect(screen.getByRole('button', { name: /try again/i })).toBeInTheDocument()
   })
 })
 
