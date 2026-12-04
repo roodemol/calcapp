@@ -15,17 +15,17 @@ items:
       implements: [REQ-001]
       derives_from: [DEC-007]
     acceptance_criteria: "Choosing a month/year offers only the real days for that month (no 31 February; leap years correct); the value is stored as YYYY-MM-DD; a malformed value that ever reaches validation is rejected with a message naming the field (role=alert); existing storage round-trip tests still pass."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00+01:00"
     completed_at: "2026-12-04T15:10:00+01:00"
     origin: review
     origin_ref: "RVW-3, RVW-4"
     git:
       branch: "gse/sprint-01/feat/expense-dates"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-feat-expense-dates"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "95e77f7"
       uncommitted_changes: 0
     github_issue: null
@@ -50,17 +50,17 @@ items:
       implements: [REQ-002]
       derives_from: [DEC-008]
     acceptance_criteria: "If the browser's storage throws on read, on add-write or on delete-write, the app shows a message instead of crashing: the add flow keeps the entry on screen, and a failed delete keeps the list consistent."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00+01:00"
     completed_at: "2026-12-04T15:10:00+01:00"
     origin: review
     origin_ref: "RVW-5"
     git:
       branch: "gse/sprint-01/feat/storage-error-guard"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-feat-storage-error-guard"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "3ff30f0"
       uncommitted_changes: 0
     github_issue: null
@@ -120,17 +120,17 @@ items:
       implements: [REQ-004]
       derives_from: []
     acceptance_criteria: "Visiting an unknown path shows a friendly page with a link back home, not a blank screen."
-    status: reviewed
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00+01:00"
     completed_at: "2026-12-04T12:50:00+01:00"
     origin: review
     origin_ref: "RVW-11"
     git:
       branch: "gse/sprint-01/feat/error-screen"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-feat-error-screen"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "844839e"
       uncommitted_changes: 0
     github_issue: null
@@ -260,17 +260,17 @@ items:
       implements: [REQ-101]
       derives_from: [DEC-008]
     acceptance_criteria: "TST-027 and TST-028 exist and pass: with 1,000 stored expenses the dashboard lists them with the correct monthly total, and adding one more appends it (1,001)."
-    status: done
+    status: delivered
     requires_review: true
-    delivered_at: null
+    delivered_at: "2026-12-04T15:20:00+01:00"
     completed_at: "2026-12-04T15:10:00+01:00"
     origin: user
     origin_ref: "TESTS discussion — 1,000-expense scale (sprint 1)"
     git:
       branch: "gse/sprint-01/test/scale"
-      branch_status: active
+      branch_status: deleted
       worktree: ".worktrees/sprint-01-test-scale"
-      worktree_status: active
+      worktree_status: removed
       last_commit: "b58defd"
       uncommitted_changes: 0
     github_issue: null
