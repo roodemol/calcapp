@@ -114,3 +114,37 @@
 - **Reversibility:** Moderate cost
 - **Review trigger:** if a date-range picker or bulk entry is later introduced, revisit.
 - **Traces:** derives_from: [REQ-001] | impacts: [TASK-001, DES-002, DES-004] | supersedes: []
+
+### DEC-008 — Scope: add 1,000-expense scale coverage and guard the delete write path
+
+- **Sprint:** 1
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Activity:** /gse:tests (raised during the verification-plan review; tactical replan)
+- **Decision:** Bring two coverage gaps into sprint 1: **(a)** a scale NFR — **REQ-101** — with tests **TST-027 / TST-028** proving the app handles 1,000+ expenses; **(b)** extend **REQ-002 / TASK-002** to guard the **delete write path** (**TST-025**). Also add **TST-019** (error-screen behaviour) and **TST-026** (add → dashboard total).
+- **Context:** Reviewing the plan against real usage: customers accumulate expenses over time, so the app must stay correct at scale (a three-item demo hides this). Separately, the storage guard (DES-001) had been scoped to the add flow only, leaving the dashboard's **delete** write unguarded — a failed delete could crash the screen.
+- **Options considered:** A. add both to sprint 1 via a tactical replan (chosen); B. park them in the backlog pool for a future cycle; C. ignore.
+- **Excluded alternative:** Parking REQ-101 — rejected: the user stated the scale case **must** be covered, and it is cheap (one test task; no production-code change expected).
+- **Rationale:** closes a production-relevant gap while the sprint is still open; keeps requirements, design, test plan and backlog consistent.
+- **Consequences:** Now — +1 task, +1 point (sprint 5 → 6 of 10), plus one small change to the delete handler; 3 months — a scale regression net; 1 year — the app is provably usable with a real history. Reversible.
+- **Reversibility:** Low cost
+- **Review trigger:** if pagination / virtualisation is introduced, revisit the scale tests' budget.
+- **Traces:** derives_from: [REQ-002] | impacts: [TASK-002, TASK-008, REQ-101, TST-019, TST-025, TST-026, TST-027, TST-028] | supersedes: []
+
+### DEC-009 — Unreadable stored data is reported as a read failure (never overwritten)
+
+- **Sprint:** 1
+- **Type:** data-model
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Activity:** /gse:produce (pre-flight — resolved the TST-spec finding RVW-002)
+- **Decision:** `readExpenses()` reports `{ ok: false }` when the stored blob cannot be read — unparseable JSON, a thrown `getItem`, or a non-array root. It reports `{ ok: true, expenses: [] }` **only** when nothing is stored (`null`). A valid array with a few malformed rows stays lenient (bad rows dropped, good rows kept). The add flow therefore refuses to write when the read failed — **unreadable data is never overwritten**.
+- **Context:** TST-005 originally encoded "corrupt JSON → empty list", which conflicts with DES-001's no-overwrite invariant and would let the next save silently destroy unreadable data — the exact loss REQ-002 exists to prevent.
+- **Options considered:** A. unreadable → `{ ok: false }` (chosen); B. unreadable → `{ ok: true, expenses: [] }` (treat as empty, allows overwrite); C. a module-level error flag.
+- **Excluded alternative:** Option B — rejected: it silently destroys data the user might still recover, contradicting the sprint goal ("never lose an expense").
+- **Rationale:** aligns the read contract with REQ-002's promise; keeps `loadExpenses()` (best-effort, returns `[]`) unchanged, so existing round-trip tests stay green.
+- **Consequences:** Now — the app can report a failure and decline to save; 3 months — unreadable data is recoverable, not destroyed; 1 year — a stable, honest read contract. Reversible (low cost).
+- **Reversibility:** Low cost
+- **Review trigger:** if a data-migration / "reset storage" feature is added, revisit (offer the user an explicit reset action).
+- **Traces:** derives_from: [REQ-002, RVW-002] | impacts: [TASK-002, TST-005, DES-001] | supersedes: []

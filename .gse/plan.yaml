@@ -22,11 +22,15 @@ tasks:
     order: 3
     complexity: 1
     branch: gse/sprint-01/feat/error-screen
+  - id: TASK-008
+    order: 4
+    complexity: 1
+    branch: gse/sprint-01/test/scale
 
 budget:
-  total: 5          # sum of selected task complexity; ceiling is 10 (config.yaml complexity.budget_per_sprint)
-  consumed: 0
-  remaining: 5
+  total: 6          # sum of selected task complexity; ceiling is 10 (config.yaml complexity.budget_per_sprint)
+  consumed: 6
+  remaining: 0
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -67,9 +71,13 @@ coherence:
       trigger: preview-gate
       description: "DEC-007 — date input changed to three synced dropdowns (TASK-001 refined; REQ-001 amended; DES-004 added); no change to the sprint task set or budget"
       budget_impact: "0 pts"
+    - timestamp: "2026-12-04T11:20:00+01:00"
+      trigger: tactical-replan
+      description: "DEC-008 — added TASK-008 (scale coverage, 1 pt) and REQ-101 (1,000+ expenses NFR); extended TASK-002 to guard the delete write path. Sprint 3→4 tasks, 5→6 pts."
+      budget_impact: "+1 pt"
   alerts: []
 
 risks: []
 
 created: "2026-12-03T15:30:00+01:00"
-updated: "2026-12-04T10:35:00+01:00"
+updated: "2026-12-04T11:20:00+01:00"
