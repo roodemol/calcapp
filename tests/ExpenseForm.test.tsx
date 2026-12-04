@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { vi } from 'vitest'
 import ExpenseForm from '../src/ExpenseForm'
+import * as expense from '../src/expense'
 
 // The date is entered with three synced dropdowns (DEC-007 / DES-004).
 function chooseDate(year: string, month: string, day: string) {
@@ -84,5 +85,29 @@ describe('TST-018 the validation message is linked to its field', () => {
     expect(amount).toHaveAttribute('aria-describedby', alert.getAttribute('id'))
     // a non-colour cue, not colour alone
     expect(alert).toHaveTextContent('⚠')
+  })
+})
+
+// TST-014 — a date-validation failure is announced and blocks submission. The synced
+// dropdowns make an invalid date unselectable, so the backstop is exercised by
+// injecting a failing result at the form boundary (the unreachable-UI case).
+describe('TST-014 the date backstop is announced and blocks submission', () => {
+  it('shows the message, marks the field, and does not call onAdd', () => {
+    vi.spyOn(expense, 'validateExpense').mockReturnValue({
+      ok: false,
+      field: 'date',
+      message: 'Date must be a real date like 2026-11-10',
+    })
+
+    const onAdd = vi.fn()
+    render(<ExpenseForm onAdd={onAdd} />)
+
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+    chooseDate('2026', '11', '10')
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(onAdd).not.toHaveBeenCalled()
+    expect(screen.getByRole('alert')).toHaveTextContent(/date/i)
+    expect(screen.getByLabelText('Year')).toHaveAttribute('aria-invalid', 'true')
   })
 })
