@@ -249,6 +249,8 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-035 | LOW | ✅ Fixed — `currentMonth()` extracted to `src/money.ts` (one definition) |
 | RVW-036 | LOW | ✅ Fixed — the storage `catch` blocks log the underlying error in dev only |
 | RVW-040 | LOW | ✅ Fixed (commit `fix: compute daysInMonth arithmetically`) — arithmetic leap rule, no `Date` remapping; TST-021 boundary test added |
+| RVW-037 | LOW | ✅ Fixed (commit `fix: generate expense ids…; memoise Home`) — derived values memoised |
+| RVW-044 | LOW | ✅ Fixed (same commit) — `generateId()` falls back without a secure context; also delivers REQ-003/TASK-003 |
 | RVW-014 | MEDIUM | **Open** — link validation message to field |
 | RVW-015 | MEDIUM | **Open** — implement TST-026 |
 | RVW-016 | MEDIUM | **Open** — implement TST-030 |
