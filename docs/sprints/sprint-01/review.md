@@ -233,6 +233,12 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-024 | LOW | ✅ Fixed — TST-023 / TST-024 markers added |
 | RVW-041 | LOW | ✅ Fixed — REQ-101 AC3 made measurable (under 1 s, informational) |
 | RVW-046 | LOW | ✅ Fixed — TST-027 asserts a literal total (1500.00 €), not the helpers |
+| RVW-025 | LOW | ✅ Fixed — design.md expense.ts contract lists `daysInMonth` / `composeDate` |
+| RVW-026 | LOW | ✅ Fixed — design.md frontmatter adds TASK-008 / REQ-101 |
+| RVW-027 | LOW | ✅ Fixed — REQ-002 inline `tested_by` adds TST-005 |
+| RVW-038 | LOW | ✅ Fixed — design.md DES-004 documents the Year dropdown range |
+| RVW-039 | LOW | ✅ Fixed — `loadExpenses()` marked backward-compat (prefer `readExpenses()`) |
+| RVW-045 | LOW | ✅ Fixed — design.md DES-003 records the nav-less error screen as accepted |
 | RVW-014 | MEDIUM | **Open** — link validation message to field |
 | RVW-015 | MEDIUM | **Open** — implement TST-026 |
 | RVW-016 | MEDIUM | **Open** — implement TST-030 |
