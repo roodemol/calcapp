@@ -21,7 +21,9 @@ describe('add expense flow', () => {
 
     fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
     fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
-    fireEvent.change(screen.getByLabelText('Date'), { target: { value: '2026-11-10' } })
+    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2026' } })
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '11' } })
+    fireEvent.change(screen.getByLabelText('Day'), { target: { value: '10' } })
     fireEvent.click(screen.getByRole('button', { name: 'Add' }))
 
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
