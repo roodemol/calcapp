@@ -86,11 +86,19 @@ My test strategy on paper (5 lines): levels, edge cases.
 
 | Measure | Command | My result |
 |---|---|---|
-| Lint problems | `npm run lint` | |
-| Coverage (statements) | `npm run test:coverage` | |
-| Source files missing from the coverage table | `npm run test:coverage` | |
-| Colour of the last CI run | GitHub, tab Actions | green / red |
-| `/gse-health` compared with my numbers | `/gse-health` | |
+| Lint problems | `npm run lint` | **0 errors** — `src/` is clean. The 12 warnings `npm run lint` reports come only from *generated coverage files inside the task work-spaces* (`/.worktrees/**/coverage/*.js`), which eslint does not ignore — not from project code. |
+| Coverage (statements) | `npm run test:coverage` | **98.1 %** statements · 94.9 % branch · 100 % functions |
+| Source files missing from the coverage table | `npm run test:coverage` | `src/main.tsx` only (the app entry point — intentionally not exercised by tests) |
+| Colour of the last CI run | GitHub, tab Actions | **green** ✅ — the 3 most recent runs all succeeded |
+| `/gse-health` compared with my numbers | `/gse-health` | **8.2 / 10** overall — strong on tests/traceability/review; `git_hygiene` 5.8 (end-of-sprint branches + uncommitted main folder) |
+
+Latest CI runs (`gh run list --limit 3`):
+
+| Status | Title | Workflow | Branch | Event | ID | Elapsed | Age |
+|---|---|---|---|---|---|---|---|
+| ✅ | chore: pause session — checkpoint 2026-12-04-1105 | CI | main | push | 47313074712 | 57s | about 3 hours ago |
+| ✅ | docs: set the sprint-plan answers cell to the exact wording (no ellipses) | CI | main | push | 47141645536 | 30s | about 22 hours ago |
+| ✅ | chore: install GSE-One | CI | chore/gse-one | push | 47141645166 | 27s | about 22 hours ago |
 
 ## Day 4 afternoon
 

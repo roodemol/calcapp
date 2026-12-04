@@ -15,10 +15,10 @@ items:
       implements: [REQ-001]
       derives_from: [DEC-007]
     acceptance_criteria: "Choosing a month/year offers only the real days for that month (no 31 February; leap years correct); the value is stored as YYYY-MM-DD; a malformed value that ever reaches validation is rejected with a message naming the field (role=alert); existing storage round-trip tests still pass."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T15:10:00+01:00"
     origin: review
     origin_ref: "RVW-3, RVW-4"
     git:
@@ -50,10 +50,10 @@ items:
       implements: [REQ-002]
       derives_from: [DEC-008]
     acceptance_criteria: "If the browser's storage throws on read, on add-write or on delete-write, the app shows a message instead of crashing: the add flow keeps the entry on screen, and a failed delete keeps the list consistent."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T15:10:00+01:00"
     origin: review
     origin_ref: "RVW-5"
     git:
@@ -260,10 +260,10 @@ items:
       implements: [REQ-101]
       derives_from: [DEC-008]
     acceptance_criteria: "TST-027 and TST-028 exist and pass: with 1,000 stored expenses the dashboard lists them with the correct monthly total, and adding one more appends it (1,001)."
-    status: fixing
+    status: done
     requires_review: true
     delivered_at: null
-    completed_at: null
+    completed_at: "2026-12-04T15:10:00+01:00"
     origin: user
     origin_ref: "TESTS discussion — 1,000-expense scale (sprint 1)"
     git:

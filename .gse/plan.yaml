@@ -33,7 +33,7 @@ budget:
   remaining: 0
 
 workflow:
-  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, fix, deliver]
   completed:
     - activity: collect
       completed_at: "2026-12-03T15:04:25+01:00"
@@ -55,9 +55,18 @@ workflow:
       notes: "Static preview approved; UX pass (1 HIGH + 3 MEDIUM resolved); DEC-007 (synced date dropdowns) folded in; TASK-007 (durable backup) added to pool"
     - activity: tests
       completed_at: "2026-12-04T11:00:00+01:00"
-      notes: "Test strategy: web pyramid (unit 30 / integration 65 / policy 5); 20 TST (6 unit, 13 integration, 1 policy); coverage min 60%; test-first (atdd); E2E deferred; strategy + TST-spec review passes skipped (no triggers)"
-  active: produce
-  pending: [review, deliver]
+      notes: "Test strategy: web pyramid (unit 30 / integration 65 / policy 5); 25 TST; coverage min 60%; test-first (atdd); E2E deferred; TST-spec review ran (0 HIGH)"
+    - activity: produce
+      completed_at: "2026-12-04T12:31:00+01:00"
+      notes: "4 tasks produced (TASK-001 date dropdowns, TASK-002 storage guard, TASK-004 error screen, TASK-008 scale tests); 88 tests pass; coverage 98.5%"
+    - activity: review
+      completed_at: "2026-12-04T12:50:00+01:00"
+      notes: "6 reviewers + devil's advocate: 0 HIGH / 10 MEDIUM / 25 LOW; TASK-004 → reviewed, TASK-001/002/008 → fixing"
+    - activity: fix
+      completed_at: "2026-12-04T15:00:00+01:00"
+      notes: "All 46 findings resolved (10 MEDIUM + 30 LOW, incl. 6 TST-spec); 95/95 tests; code + tests + docs on gse/sprint-01/fix/review-findings"
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:

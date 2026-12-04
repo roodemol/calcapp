@@ -1,0 +1,23 @@
+# GSE-One Health History
+# Appended by /gse:health (Step 6) at each computation for trend analysis.
+# Columns mirror spec §7.1 dimensions.
+
+gse:
+  type: health-history
+  updated: "2026-12-04"
+
+sprints:
+  - sprint: 1
+    date: "2026-12-04"
+    phase: LC02
+    overall: 8.2
+    dimensions:
+      requirements_coverage: 10.0
+      test_pass_rate: 10.0
+      design_debt: 10.0
+      review_findings: 10.0
+      complexity_budget: 0.0
+      traceability: 10.0
+      git_hygiene: 5.8
+      ai_integrity: 10.0
+    notes: "Post-fix: 46/46 review findings resolved, 95/95 tests. Low complexity_budget (sprint complete) and git_hygiene (end-of-sprint branches + uncommitted main)."

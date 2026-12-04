@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint (e.g.
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 7.9                           # Composite score 0-10
+  score: 8.2                           # Composite score 0-10 (sprint 1, post-fix)
   dimensions:
-    requirements_coverage: 9           # 0-10: must REQs covered; should-REQs partly
-    test_pass_rate: 10                 # 0-10: 82/82 passing
-    design_debt: 7                     # 0-10: 2 design/doc integrity gaps
-    review_findings: 5                 # 0-10: 10 open HIGH/MEDIUM findings
-    complexity_budget: 10              # 0-10: 6/6 points within ceiling
-    traceability: 8                    # 0-10: strong; branch-artefact drift
-    git_hygiene: 8                     # 0-10: 4 clean task branches + worktrees
-    ai_integrity: 6                    # 0-10: 2 AI-INTEGRITY MEDIUM findings
-  last_computed: "2026-12-04T12:50:00+01:00"
+    requirements_coverage: 10          # 4/4 in-sprint REQs traced + tested
+    test_pass_rate: 10                 # 95/95 passing
+    design_debt: 10                    # 0 unresolved design findings
+    review_findings: 10                # 46/46 resolved
+    complexity_budget: 0               # 6/6 points consumed — sprint complete (expected)
+    traceability: 10                   # all 4 tasks fully traced
+    git_hygiene: 5.8                   # 6 branches, 35 uncommitted files, main dirty
+    ai_integrity: 10                   # 0 unverified, 0 hallucination, engagement healthy
+  last_computed: "2026-12-04T14:45:00+01:00"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -270,8 +270,8 @@ workflow_observations:                 # list of { axis, moment, observation, ev
     sprint: 1
     summarized: false
 
-last_activity: "/gse:produce"          # e.g., /gse:produce
-last_activity_timestamp: "2026-12-04T12:22:00+01:00"  # ISO 8601 timestamp
+last_activity: "/gse:fix"              # e.g., /gse:produce
+last_activity_timestamp: "2026-12-04T14:25:00+01:00"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
