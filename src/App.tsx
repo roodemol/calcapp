@@ -1,6 +1,7 @@
 import { createBrowserRouter, Link, Outlet, RouterProvider } from 'react-router'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
+import ErrorScreen from './pages/ErrorScreen'
 
 function Layout() {
   return (
@@ -19,6 +20,7 @@ function Layout() {
 export const routes = [
   {
     element: <Layout />,
+    errorElement: <ErrorScreen />,
     children: [
       { path: '/', element: <Home /> },
       { path: '/add', element: <AddExpense /> },
