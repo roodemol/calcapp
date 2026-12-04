@@ -66,3 +66,23 @@ describe('ExpenseForm', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 })
+
+// RVW-014 regression — the failure message must be programmatically tied to the
+// offending control (and carry a non-colour cue), so assistive tech can announce why.
+describe('TST-018 the validation message is linked to its field', () => {
+  it('associates the message with the offending control', () => {
+    render(<ExpenseForm onAdd={vi.fn()} />)
+
+    fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '0' } })
+    chooseDate('2026', '11', '10')
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    const alert = screen.getByRole('alert')
+    const amount = screen.getByLabelText('Amount')
+
+    expect(alert).toHaveAttribute('id', expect.any(String))
+    expect(amount).toHaveAttribute('aria-describedby', alert.getAttribute('id'))
+    // a non-colour cue, not colour alone
+    expect(alert).toHaveTextContent('⚠')
+  })
+})

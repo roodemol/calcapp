@@ -9,6 +9,9 @@ type Props = {
 
 type Invalid = Extract<ValidationResult, { ok: false }>
 
+// Stable id so the failure message can be tied to the offending control (RVW-014).
+const ERROR_ID = 'expense-form-error'
+
 const MONTHS = [
   'January',
   'February',
@@ -65,9 +68,19 @@ export default function ExpenseForm({ onAdd }: Props) {
     return error?.field === field ? ('true' as const) : undefined
   }
 
+  // Tie the message to the offending control so assistive tech announces why (RVW-014).
+  function ariaDescribedBy(field: ExpenseField) {
+    return error?.field === field ? ERROR_ID : undefined
+  }
+
   return (
     <form onSubmit={handleSubmit}>
-      {error !== null && <p role="alert">{error.message}</p>}
+      {error !== null && (
+        <p role="alert" id={ERROR_ID}>
+          <span aria-hidden="true">⚠ </span>
+          {error.message}
+        </p>
+      )}
 
       <label>
         Amount
@@ -76,6 +89,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           step="0.01"
           value={amount}
           aria-invalid={ariaInvalid('amount')}
+          aria-describedby={ariaDescribedBy('amount')}
           onChange={(event) => setAmount(event.target.value)}
         />
       </label>
@@ -85,6 +99,7 @@ export default function ExpenseForm({ onAdd }: Props) {
         <select
           value={category}
           aria-invalid={ariaInvalid('category')}
+          aria-describedby={ariaDescribedBy('category')}
           onChange={(event) => setCategory(event.target.value as Category)}
         >
           {CATEGORIES.map((name) => (
@@ -103,6 +118,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           <select
             value={year}
             aria-invalid={ariaInvalid('date')}
+            aria-describedby={ariaDescribedBy('date')}
             onChange={(event) => {
               setYear(event.target.value)
               // The previously chosen day may not exist in the new year (e.g. 29 Feb),
@@ -124,6 +140,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           <select
             value={month}
             aria-invalid={ariaInvalid('date')}
+            aria-describedby={ariaDescribedBy('date')}
             onChange={(event) => {
               setMonth(event.target.value)
               // The previously chosen day may not exist in the new month.
@@ -144,6 +161,7 @@ export default function ExpenseForm({ onAdd }: Props) {
           <select
             value={day}
             aria-invalid={ariaInvalid('date')}
+            aria-describedby={ariaDescribedBy('date')}
             onChange={(event) => setDay(event.target.value)}
           >
             <option value="">—</option>
