@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { useDocumentTitle } from '../useDocumentTitle'
 
 // A fixed, static message: it never interpolates the router error object (LOW-2),
 // so no internal detail can leak to the user.
 export default function ErrorScreen() {
   const headingRef = useRef<HTMLHeadingElement>(null)
 
+  useDocumentTitle('Oops — CalcApp')
+
   useEffect(() => {
-    document.title = 'Oops — CalcApp'
     headingRef.current?.focus()
   }, [])
 

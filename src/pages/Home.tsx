@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import AlertMessage from '../AlertMessage'
+import { MESSAGES } from '../messages'
+import { useDocumentTitle } from '../useDocumentTitle'
 import { formatAmount, monthTotal } from '../money'
 import { readExpenses, saveExpenses } from '../storage'
 import type { ReadResult } from '../storage'
@@ -14,6 +17,8 @@ export default function Home() {
   const [result, setResult] = useState<ReadResult>(() => readExpenses())
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
+  useDocumentTitle('CalcApp')
+
   // A read failure is a *distinct* state: warn, show no total, and never claim
   // "no expenses" (which would look like data loss — UX-001).
   if (!result.ok) {
@@ -21,9 +26,7 @@ export default function Home() {
       <main className="app">
         <h1>CalcApp</h1>
         <p>Total: —</p>
-        <p role="alert">
-          Could not read your saved expenses. Your data is still in the browser — please try again.
-        </p>
+        <AlertMessage>{MESSAGES.readFailed}</AlertMessage>
         <button type="button" onClick={() => setResult(readExpenses())}>
           Try again
         </button>
@@ -45,7 +48,7 @@ export default function Home() {
     // snapshot, so an expense another tab added since mount is not overwritten (RVW-043).
     const read = readExpenses()
     if (!read.ok) {
-      setDeleteError('Could not read your saved expenses — nothing was changed. Please try again.')
+      setDeleteError(MESSAGES.readFailed)
       return
     }
 
@@ -54,7 +57,7 @@ export default function Home() {
       saveExpenses(remaining)
     } catch {
       // A failed delete must not crash the page or leave the list out of sync (DEC-008).
-      setDeleteError('Could not delete the expense — nothing was changed. Please try again.')
+      setDeleteError(MESSAGES.deleteFailed)
       return
     }
 
@@ -66,7 +69,7 @@ export default function Home() {
     <main className="app">
       <h1>CalcApp</h1>
       <p>Total: {formatAmount(total)}</p>
-      {deleteError !== null && <p role="alert">{deleteError}</p>}
+      {deleteError !== null && <AlertMessage>{deleteError}</AlertMessage>}
       {expenses.length === 0 ? (
         <p>No expenses yet</p>
       ) : (

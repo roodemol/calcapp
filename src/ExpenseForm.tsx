@@ -76,7 +76,7 @@ export default function ExpenseForm({ onAdd }: Props) {
   return (
     <form onSubmit={handleSubmit}>
       {error !== null && (
-        <p role="alert" id={ERROR_ID}>
+        <p className="alert" role="alert" id={ERROR_ID}>
           <span aria-hidden="true">⚠ </span>
           {error.message}
         </p>
@@ -126,7 +126,7 @@ export default function ExpenseForm({ onAdd }: Props) {
               setDay('')
             }}
           >
-            <option value="">—</option>
+            <option value="">Select year</option>
             {YEARS.map((value) => (
               <option key={value} value={String(value)}>
                 {value}
@@ -147,7 +147,7 @@ export default function ExpenseForm({ onAdd }: Props) {
               setDay('')
             }}
           >
-            <option value="">—</option>
+            <option value="">Select month</option>
             {MONTHS.map((name, index) => (
               <option key={name} value={String(index + 1)}>
                 {name}
@@ -164,7 +164,7 @@ export default function ExpenseForm({ onAdd }: Props) {
             aria-describedby={ariaDescribedBy('date')}
             onChange={(event) => setDay(event.target.value)}
           >
-            <option value="">—</option>
+            <option value="">Select day</option>
             {days.map((value) => (
               <option key={value} value={String(value)}>
                 {value}

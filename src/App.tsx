@@ -1,4 +1,4 @@
-import { createBrowserRouter, Link, Outlet, RouterProvider } from 'react-router'
+import { createBrowserRouter, NavLink, Outlet, RouterProvider } from 'react-router'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
 import ErrorScreen from './pages/ErrorScreen'
@@ -7,8 +7,8 @@ function Layout() {
   return (
     <>
       <nav>
-        <Link to="/">Dashboard</Link>
-        <Link to="/add">Add Expense</Link>
+        <NavLink to="/">Dashboard</NavLink>
+        <NavLink to="/add">Add Expense</NavLink>
       </nav>
       <Outlet />
     </>

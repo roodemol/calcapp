@@ -1,24 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import ExpenseForm from '../ExpenseForm'
+import AlertMessage from '../AlertMessage'
+import { MESSAGES } from '../messages'
+import { useDocumentTitle } from '../useDocumentTitle'
 import { readExpenses, saveExpenses } from '../storage'
 import type { ExpenseDraft } from '../expense'
 
 export default function AddExpense() {
   const navigate = useNavigate()
   const [error, setError] = useState<string | null>(null)
-  const alertRef = useRef<HTMLParagraphElement>(null)
 
-  // Move focus to the warning so keyboard users notice it (TST-020).
-  useEffect(() => {
-    if (error !== null) alertRef.current?.focus()
-  }, [error])
+  useDocumentTitle('Add Expense — CalcApp')
 
   function handleAdd(draft: ExpenseDraft) {
     // Read before writing: never overwrite data we could not read (DEC-004, DEC-009).
     const read = readExpenses()
     if (!read.ok) {
-      setError('Could not read your saved expenses. Nothing was changed — please try again.')
+      setError(MESSAGES.readFailed)
       return
     }
 
@@ -30,7 +29,7 @@ export default function AddExpense() {
       saveExpenses([...read.expenses, expense])
     } catch {
       // Keep the form and its values on screen; do not navigate away as if saved.
-      setError('Could not save your expense. Nothing was lost — please try again.')
+      setError(MESSAGES.saveFailed)
       return
     }
 
@@ -40,11 +39,7 @@ export default function AddExpense() {
   return (
     <main className="app">
       <h1>Add Expense</h1>
-      {error !== null && (
-        <p role="alert" tabIndex={-1} ref={alertRef}>
-          {error}
-        </p>
-      )}
+      {error !== null && <AlertMessage>{error}</AlertMessage>}
       <ExpenseForm onAdd={handleAdd} />
     </main>
   )
