@@ -119,6 +119,15 @@ describe('TST-021 leap-year date rule', () => {
       field: 'date',
     })
   })
+
+  // RVW-040 regression — daysInMonth must not inherit Date's 0-99 → 1900+ remapping.
+  it('computes small years correctly instead of remapping them to 1900-1999', () => {
+    expect(daysInMonth(0, 2)).toBe(29) // year 0 is a leap year (proleptic Gregorian)
+    expect(daysInMonth(4, 2)).toBe(29)
+    expect(daysInMonth(99, 2)).toBe(28)
+    expect(daysInMonth(100, 2)).toBe(28) // divisible by 100, not 400
+    expect(daysInMonth(400, 2)).toBe(29) // divisible by 400
+  })
 })
 
 // TST-004 — validation always returns a result, it never throws

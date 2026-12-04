@@ -26,11 +26,17 @@ export function isCategory(value: unknown): value is Category {
   return typeof value === 'string' && (CATEGORIES as readonly string[]).includes(value)
 }
 
+// Proleptic Gregorian leap rule, computed arithmetically. Deliberately not `new Date(year,
+// month, 0)`: that remaps years 0-99 to 1900-1999, so `daysInMonth(0, 2)` would wrongly
+// answer for 1900 (RVW-040). A pure function has no such hidden behaviour.
+function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0
+}
+
 // The number of real days in a given month (1-12), leap years included.
-// `new Date(year, month, 0)` lands on the last day of the previous (0-indexed)
-// month — i.e. the last day of `month`.
 export function daysInMonth(year: number, month: number): number {
-  return new Date(year, month, 0).getDate()
+  if (month === 2) return isLeapYear(year) ? 29 : 28
+  return [4, 6, 9, 11].includes(month) ? 30 : 31
 }
 
 // Combine the three dropdown values into the stored YYYY-MM-DD format.
