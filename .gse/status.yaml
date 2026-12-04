@@ -7,8 +7,8 @@ current_sprint: 1                      # 0 = pre-first-sprint baseline (just aft
 current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: checkpoint-2026-12-04-1542.yaml   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -80,55 +80,78 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
 workflow_observations:                 # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
-  - axis: profile_calibration
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Behaviour consistent with the declared beginner/collaborative profile; active pushback throughout (repeated Discuss, a reframed proposal). No drift."
-    severity_trend: stable
-    count_raw_entries: 3
-  - axis: sprint_velocity
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Sprint 1 delivered 6/6 points; no velocity trend yet (needs >= 3 sprints). Budget fully consumed, sprint complete."
-    severity_trend: stable
-    count_raw_entries: 3
-  - axis: workflow_health
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Canonical sequence collect->...->deliver; no activities skipped. DEC-007/008 travelled the cross-cutting design path."
-    severity_trend: stable
-    count_raw_entries: 3
-  - axis: quality_trends
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "First sprint baseline: 46 review findings raised and resolved, 95/95 tests, 98.1% coverage — no escaped defects."
-    severity_trend: improving
-    count_raw_entries: 3
-  - axis: engagement_pattern
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Healthy engagement — the user challenged the agent (chose Discuss repeatedly; refused then reframed RVW-044). P16 counters stayed at 0; no complaisance."
-    severity_trend: stable
-    count_raw_entries: 3
-  - axis: process_deviation
-    sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Main deviation theme: the worktree strategy split GSE-One state from task code, causing stale artefacts (RVW-020), coverage noise and guardrail false-positives."
-    severity_trend: degrading
-    count_raw_entries: 3
   - axis: sustainability
+    moment: "/gse:pause"
+    decision: advise
+    observation: "The entire sprint-1 output exists on one machine: main is 38 commits ahead of origin/main and tag v0.2 is local only. Push before closing the session."
+    evidence: "git: main ahead 38; v0.2 local only"
+    severity: medium
+    timestamp: "2026-12-04T15:45:00+01:00"
     sprint: 1
-    summarized: true
-    timestamp: "2026-12-04T15:30:00+01:00"
-    summary_text: "Dense multi-hour session across analysis, build, review and fix; natural pause points. Sprint sized 5-6 pts (below guidance bands) — appropriate for a first sprint."
-    severity_trend: stable
-    count_raw_entries: 3
+    summarized: false
+  - axis: workflow_health
+    moment: "/gse:pause"
+    decision: advise
+    observation: "Sprint 1's highest-severity lesson (workspace-split, HIGH) is recorded but the config is unchanged: git.strategy is still worktree, so sprint 2 will reproduce the friction. Set branch-only before the next plan."
+    evidence: "config.yaml git.strategy: worktree; compound.md Axe 2 theme workspace-split"
+    severity: medium
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: process_deviation
+    moment: "/gse:pause"
+    decision: advise
+    observation: "Bookkeeping did not follow delivery: plan.yaml workflow.active still deliver (never moved to completed); activity_history stops at /gse:tests; pool TASK-003/TASK-006 still open although effectively delivered."
+    evidence: "plan.yaml workflow.active=deliver; activity_history last=/gse:tests; backlog TASK-003/006 open"
+    severity: medium
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: sprint_velocity
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Single sprint — no trend. Deferred: plan opened at 10 pts, trimmed twice, delivered 6 pts in ~5h20 (≈1 pt/hour). Plan sprint 2 at 6-8 pts, not the 10 ceiling."
+    evidence: "plan.yaml scope_changes; budget 6/6"
+    severity: info
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: engagement_pattern
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Healthy — consecutive_acceptances 0, pushback_dismissed 0; repeated Discuss and the reframed RVW-044 are supervision, not rubber-stamping."
+    evidence: "status.yaml counters"
+    severity: info
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: quality_trends
+    moment: "/gse:pause"
+    decision: skip
+    observation: "First-sprint baseline only: 46 findings raised/resolved (0 HIGH), 95/95 tests, 98.1% coverage. Watch whether the 30-LOW tail repeats."
+    evidence: "review.md; plan-summary.md"
+    severity: info
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: profile_calibration
+    moment: "/gse:pause"
+    decision: skip
+    observation: "No drift: declared beginner/collaborative matches observed behaviour."
+    evidence: "compound.md Axe 2/3"
+    severity: info
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
+  - axis: pedagogy
+    moment: "/gse:pause"
+    decision: skip
+    observation: "Moment is /gse:pause — pedagogy fires at activity start. Two LEARN proposals queued for sprint 2 (Git branching & worktrees; Result types vs exceptions); preamble cap 0/3."
+    evidence: "compound.md Axe 3"
+    severity: info
+    timestamp: "2026-12-04T15:45:00+01:00"
+    sprint: 1
+    summarized: false
 
 last_activity: "/gse:fix"              # e.g., /gse:produce
 last_activity_timestamp: "2026-12-04T14:25:00+01:00"  # ISO 8601 timestamp
@@ -153,18 +176,34 @@ activity_history:
     completed_at: "2026-12-04T11:00:00+01:00"
     sprint: 1
     notes: "Test strategy approved: web pyramid (unit 30 / integration 65 / policy 5), 20 TST, coverage min 60%, test-first (atdd), E2E deferred"
+  - activity: /gse:produce
+    completed_at: "2026-12-04T12:31:00+01:00"
+    sprint: 1
+    notes: "4 tasks produced test-first (TASK-001/002/004/008); 88 tests"
+  - activity: /gse:review
+    completed_at: "2026-12-04T12:50:00+01:00"
+    sprint: 1
+    notes: "6 perspectives + devil's advocate: 46 findings (0 HIGH / 16 MEDIUM / 30 LOW)"
+  - activity: /gse:fix
+    completed_at: "2026-12-04T15:00:00+01:00"
+    sprint: 1
+    notes: "All 46 findings resolved; 95 tests; 4 batches (mediums, tests, docs, UX, clarity, id/perf)"
+  - activity: /gse:deliver
+    completed_at: "2026-12-04T15:20:00+01:00"
+    sprint: 1
+    notes: "Merged to main (bff43ae), tagged v0.2, 6 branches deleted, worktrees removed, release notes + plan summary"
+  - activity: /gse:compound
+    completed_at: "2026-12-04T15:30:00+01:00"
+    sprint: 1
+    notes: "3 axes capitalized; methodology feedback exported (4 themes); ledger condensed; backlog compacted"
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # reset — TASK-001/002/004/008 progressed to review
+sessions_without_progress: 0           # reset — sprint 1 delivered (TASK-001/002/004/008 → delivered)
 task_status_snapshot:                  # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
-  TASK-001: review
-  TASK-002: review
   TASK-003: open
-  TASK-004: review
   TASK-005: open
   TASK-006: open
   TASK-007: open
-  TASK-008: review
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

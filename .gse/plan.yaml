@@ -65,7 +65,13 @@ workflow:
     - activity: fix
       completed_at: "2026-12-04T15:00:00+01:00"
       notes: "All 46 findings resolved (10 MEDIUM + 30 LOW, incl. 6 TST-spec); 95/95 tests; code + tests + docs on gse/sprint-01/fix/review-findings"
-  active: deliver
+    - activity: deliver
+      completed_at: "2026-12-04T15:20:00+01:00"
+      notes: "Merged to main (--no-ff, bff43ae); tagged v0.2; 6 branches deleted, 5 worktrees removed; release notes + plan summary written; 4 tasks delivered"
+    - activity: compound
+      completed_at: "2026-12-04T15:30:00+01:00"
+      notes: "3 axes; methodology feedback exported (4 themes, headline workspace-split HIGH); ledger 21 raw → 7 summaries; backlog compacted"
+  active: null
   pending: []
   skipped: []
 
