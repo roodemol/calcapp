@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import AlertMessage from '../AlertMessage'
 import { MESSAGES } from '../messages'
 import { useDocumentTitle } from '../useDocumentTitle'
@@ -11,6 +11,15 @@ export default function Home() {
   const [deleteError, setDeleteError] = useState<string | null>(null)
 
   useDocumentTitle('CalcApp')
+
+  // Memoised so a re-render (e.g. the delete warning) does not re-sum and re-sort the whole
+  // list (RVW-037). `expenses` is derived in its own memo so its identity stays stable.
+  const expenses = useMemo(() => (result.ok ? result.expenses : []), [result])
+  const total = useMemo(() => monthTotal(expenses, currentMonth()), [expenses])
+  const newestFirst = useMemo(
+    () => [...expenses].sort((a, b) => b.date.localeCompare(a.date)),
+    [expenses],
+  )
 
   // A read failure is a *distinct* state: warn, show no total, and never claim
   // "no expenses" (which would look like data loss — UX-001).
@@ -26,10 +35,6 @@ export default function Home() {
       </main>
     )
   }
-
-  const expenses = result.expenses
-  const total = monthTotal(expenses, currentMonth())
-  const newestFirst = [...expenses].sort((a, b) => b.date.localeCompare(a.date))
 
   function handleDelete(id: string | undefined) {
     // A stored row without an id cannot be told apart from another one, so there

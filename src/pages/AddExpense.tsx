@@ -4,6 +4,7 @@ import ExpenseForm from '../ExpenseForm'
 import AlertMessage from '../AlertMessage'
 import { MESSAGES } from '../messages'
 import { useDocumentTitle } from '../useDocumentTitle'
+import { generateId } from '../id'
 import { readExpenses, saveExpenses } from '../storage'
 import type { ExpenseDraft } from '../expense'
 
@@ -23,7 +24,8 @@ export default function AddExpense() {
 
     // The id is created here, in the submit handler, not during render: StrictMode
     // renders twice in development, and only the handler runs once per submit.
-    const expense = { ...draft, id: crypto.randomUUID() }
+    // generateId() never throws, even without a secure context (RVW-044).
+    const expense = { ...draft, id: generateId() }
 
     try {
       saveExpenses([...read.expenses, expense])
