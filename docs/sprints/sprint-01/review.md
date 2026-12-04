@@ -244,6 +244,10 @@ AI-INTEGRITY findings must be dispositioned before the sprint's findings close.
 | RVW-030 | LOW | ✅ Fixed — one shared message template in `src/messages.ts` |
 | RVW-031 | LOW | ✅ Fixed — shared `.alert` styling (border + ⚠ cue, contrast ≥ 4.5:1) |
 | RVW-032 | LOW | ✅ Fixed — empty dropdown options labelled "Select year / month / day" |
+| RVW-033 | LOW | ✅ Fixed (commit `refactor: clarify validateExpense input…`) — parameter typed `Partial<ExpenseInput> \| null \| undefined`; cast removed |
+| RVW-034 | LOW | ✅ Fixed — read-guard comment now states the deliberate, more lenient date check |
+| RVW-035 | LOW | ✅ Fixed — `currentMonth()` extracted to `src/money.ts` (one definition) |
+| RVW-036 | LOW | ✅ Fixed — the storage `catch` blocks log the underlying error in dev only |
 | RVW-014 | MEDIUM | **Open** — link validation message to field |
 | RVW-015 | MEDIUM | **Open** — implement TST-026 |
 | RVW-016 | MEDIUM | **Open** — implement TST-030 |
