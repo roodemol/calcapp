@@ -4,10 +4,10 @@ gse:
   sprint: 1
   branch: gse/sprint-01/integration
   traces:
-    derives_from: [TASK-001, TASK-002, TASK-004]
-    implements: [REQ-001, REQ-002, REQ-004]
+    derives_from: [TASK-001, TASK-002, TASK-004, TASK-008]
+    implements: [REQ-001, REQ-002, REQ-004, REQ-101]
     tested_by: []
-    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007]
+    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007, DEC-008]
   status: approved
   created: "2026-12-03"
   updated: "2026-12-04"
@@ -61,7 +61,7 @@ introduced.
   3. Per-route error boundaries — *pro: fine-grained; con: more code than needed here.*
 - **Decision:** Option 1.
 - **Rationale:** satisfies both of REQ-004's acceptance criteria with a single mechanism.
-- **Trade-offs:** none significant.
+- **Trade-offs:** the `errorElement` replaces the catching route's element, so the **shared navigation is not shown** on the error screen — the "Back to Dashboard" link covers the way home. Accepted (recorded per RVW-045): a single-action landing is arguably cleaner than a nav with a second, redundant path.
 - **Implements:** REQ-004
 - **Status:** accepted
 - **Traces:** decided_by DEC-006
@@ -76,6 +76,7 @@ introduced.
 - **Decision:** Option 1.
 - **Rationale:** removes the invalid-date class of input entirely while preserving the stored `YYYY-MM-DD` format, so the dashboard, totals and existing storage tests are unaffected.
 - **Trade-offs:** more markup and a small days-in-month helper; three clicks instead of one. Accepted for the reliability gain.
+- **Year range (documented per RVW-038):** the Year dropdown is bounded to **the current year and the five before it** (`currentYear−5 … currentYear`) so it stays short. Consequence: a **future-dated** expense cannot be entered today — widen the range (e.g. add `currentYear+1`) if scheduled or pre-paid expenses are ever needed.
 - **Implements:** REQ-001
 - **Status:** accepted
 - **Traces:** decided_by DEC-007
@@ -99,6 +100,7 @@ ExpenseForm (amount, category, date selects + message) ──> expense.ts
 - **Consumer:** `ExpenseForm`, `AddExpense`, `storage.ts`
 - **Contract:**
   - Input: an `ExpenseDraft` (`{ amount, category, date }`) or an `unknown` value
+  - Helper exports: `daysInMonth(year, month) → number` (real days, leap-year aware); `composeDate(year, month, day) → string` (zero-padded `YYYY-MM-DD`) — consumed by `ExpenseForm` (DES-004). *(Added per RVW-025.)*
   - Output: `validateExpense(draft) → { ok: true } | { ok: false; field; message }`; `isCategory(value) → value is Category`
   - Errors: validation failures are returned, never thrown
   - Invariants: a date is accepted only when it matches `\d{4}-\d{2}-\d{2}` **and** is a real calendar date; the returned date is trimmed
@@ -108,12 +110,15 @@ ExpenseForm (amount, category, date selects + message) ──> expense.ts
 - **Provider:** `src/storage.ts`
 - **Consumer:** `AddExpense`, `Home`
 - **Contract:**
-  - `readExpenses() → { ok: true; expenses: Expense[] } | { ok: false }` *(new)*
+  - `readExpenses() → { ok: true; expenses: Expense[] } | { ok: false }` *(new)* — `{ ok: false }`
+    when the blob is unreadable (`getItem` throws, unparseable JSON, or a non-array root);
+    `{ ok: true, expenses: [] }` **only** when nothing is stored (`null`). A valid array keeps good
+    rows and drops malformed ones. *(DEC-009)*
   - `loadExpenses() → Expense[]` *(unchanged; returns `[]` on any failure — a thin wrapper over `readExpenses()`)*
   - `saveExpenses(list) → void` *(unchanged; **throws** when the write fails)*
   - Errors: read failure is reported as `{ ok: false }`; write failure propagates to the caller
-  - Invariants: the add flow must not write when `readExpenses()` reports failure (no overwrite of unreadable data)
-  - Invariants: the read guard checks **renderability only** — it stays intentionally lenient so a stored row is never silently dropped (a dropped row would be lost on the next save). New writes are validated by the date rule, so a malformed date can no longer be created. _(Security note LOW-1.)_
+  - Invariants: **neither the add flow nor the delete flow may write when `readExpenses()` reports failure** — a failed delete must not crash and must not leave the screen out of sync with storage *(DEC-008)*
+  - Invariants: the read guard keeps the rows it can render and **drops the ones it cannot** (a non-positive amount, an unknown category, a blank date) — so a malformed row never reaches, and crashes, the dashboard. Consequence: such a row is dropped on read and does not survive the next write; this is acceptable because the app no longer creates malformed rows (the write rule validates first). Protection against losing **unreadable** data is separate: an unreadable blob is reported as `{ ok: false }` and never overwritten (`DEC-009`). _(Reworded per RVW-042 — the previous "a stored row is never dropped" claim did not match the code.)_
 
 ### Interface: ErrorScreen (UI)
 
@@ -164,7 +169,7 @@ _Appended by `/gse:design` Step 5.5 — design-time security pass (LOW findings 
 
 **Threat model:** single user, own machine, purely client-side — no server, no authentication, no network calls, no secrets. There is no trust boundary to cross.
 
-- **LOW-1 — read guard vs. new write rule (data integrity).** DES-002 tightens the *write* path; the *read* guard stays lenient by design (see the storage interface contract). Resolved: the guard checks renderability only, so a stored row is never dropped; the stale "mirrors the write contract" wording is superseded by this note.
+- **LOW-1 — read guard vs. new write rule (data integrity).** DES-002 tightens the *write* path; the *read* guard keeps the rows it can render and **drops the rows it cannot** (non-positive amount, unknown category, blank date), so a bad row never reaches — and crashes — the dashboard. Consequence: a malformed row is dropped on read and does not survive the next write. This is acceptable because the app no longer **creates** malformed rows (the write rule validates first), and genuinely **unreadable** data is protected separately — `readExpenses()` reports `{ ok: false }` and the write is refused (`DEC-009`). _(Reworded per RVW-042: the previous "a stored row is never dropped" claim contradicted the code.)_
 - **LOW-2 — ErrorScreen must not expose internals.** Resolved in the interface contract: the screen renders a fixed static message and never interpolates the router error object.
 - **LOW-3 — supply chain (accepted).** The one risk that genuinely fits this threat model is a compromised npm dependency or browser extension reading `calcapp.expenses`. Mitigation: no new runtime dependency (see Technology Choices), lockfile + `npm ci`, and the `npm audit` check at `/gse:go`.
 - **LOW-4 — no Content-Security-Policy (deferred).** Negligible for a local personal app; noted as a backlog hardening item should the app ever be deployed (`/gse:deploy`).

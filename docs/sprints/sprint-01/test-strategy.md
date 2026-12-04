@@ -4,9 +4,9 @@ gse:
   sprint: 1
   branch: gse/sprint-01/integration
   traces:
-    derives_from: [TASK-001, TASK-002, TASK-004]
-    implements: [REQ-001, REQ-002, REQ-004, DES-001, DES-002, DES-003, DES-004]
-    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007]
+    derives_from: [TASK-001, TASK-002, TASK-004, TASK-008, "preview.md §UX Notes"]
+    implements: [REQ-001, REQ-002, REQ-004, REQ-101, DES-001, DES-002, DES-003, DES-004]
+    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007, DEC-008]
   status: approved
   created: "2026-12-04"
   updated: "2026-12-04"
@@ -17,14 +17,14 @@ gse:
 > Test ID convention: TST-001..TST-009 for unit tests, TST-010..TST-019 for
 > integration, TST-020..TST-029 for E2E, TST-030..TST-039 for policy tests.
 > In this single-document form, each TST's `**Level:**` bullet is authoritative.
-> E2E (TST-020..TST-029) is empty this sprint, so several integration checks — and
-> one unit check — were assigned IDs in that range as tests were added; the `Level:`
-> bullet, not the number, tells you what each one is.
+> E2E (TST-020..TST-029) is empty this sprint, so several integration checks, two
+> performance checks, and one unit check were assigned IDs in that range as tests were
+> added; the `Level:` bullet, not the number, tells you what each one is.
 
 ## Test Strategy
 
 - **Domain:** web
-- **Pyramid target:** Unit 30% / Integration 65% / E2E 0% (deferred) / Policy 5%
+- **Pyramid target:** Unit 25% / Integration 65% / Performance 5% / E2E 0% (deferred) / Policy 5%
 - **Coverage target:** 60% (`.gse/config.yaml → testing.coverage.minimum`)
 - **Framework:** vitest + @testing-library/react + jsdom (already installed; no new dependency)
 - **Rationale:**
@@ -84,7 +84,8 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
   `2026-11-31`, `2026-1-1`, `10/11/2026`)
 - **When:** `validateExpense` is called
 - **Then:** it returns `{ ok: false, field: 'date', message: … }` and never throws
-- **Edge cases:** empty date; a `2026-02-29` common year; a valid `2026-11-10`
+- **Edge cases:** empty date; a `2026-02-29` common year; a valid `2026-11-10`; a padded
+  `" 2026-11-10 "` is **trimmed** and accepted as `2026-11-10` (DEC-005 invariant)
 - **Level:** unit
 
 ### TST-004 — `validateExpense` returns a result for any input shape (never throws)
@@ -92,20 +93,25 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 - **Implements:** REQ-001 · **Verifies:** DES-002 (interface invariant)
 - **Component:** `src/expense.ts`
 - **Scenario:** the documented "validation failures are returned, never thrown" invariant
-- **Given:** `unknown`-typed inputs (missing fields, wrong types)
-- **When:** `validateExpense` is called
-- **Then:** it returns a `ValidationResult`; no exception escapes
+- **Given:** concrete malformed inputs — `undefined`, `null`, `{}`, `{ amount: 'abc' }`,
+  `{ date: undefined }`
+- **When:** `validateExpense` is called with each
+- **Then:** each returns an `{ ok: false, field, message }` result and **no exception escapes**
+  (the runtime-checkable half of the invariant — the return *type* is enforced by the compiler)
 - **Level:** unit
 
 ### TST-005 — `readExpenses` reports failure instead of throwing
 
-- **Implements:** REQ-002 · **Verifies:** DES-001, DEC-004
+- **Implements:** REQ-002 · **Verifies:** DES-001, DEC-004, DEC-009
 - **Component:** `src/storage.ts`
-- **Scenario:** the read guard against a browser-storage error
-- **Given:** `localStorage.getItem` throws
+- **Scenario:** the read guard against unreadable browser storage
+- **Given:** `localStorage.getItem` throws, **or** the stored blob is unparseable, **or** it parses
+  to a non-array
 - **When:** `readExpenses()` is called
-- **Then:** it returns `{ ok: false }`; `loadExpenses()` still returns `[]` (unchanged contract)
-- **Edge cases:** corrupt JSON → `{ ok: true, expenses: [] }`; non-array stored value
+- **Then:** it returns `{ ok: false }` in each case (so the add flow will not overwrite unreadable
+  data — DEC-009); `loadExpenses()` still returns `[]` (unchanged contract)
+- **Edge cases:** nothing stored (`null`) → `{ ok: true, expenses: [] }`; a valid array with a few
+  malformed rows → `{ ok: true }` with the bad rows dropped, good rows kept
 - **Level:** unit
 
 ### TST-021 — Leap-year edge: 29 February is valid only in a leap year
@@ -135,7 +141,7 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 ### TST-011 — A failed read shows an error state, not the empty state
 
-- **Implements:** REQ-002 (AC2) · **Verifies:** DES-001, UX-001
+- **Implements:** REQ-002 (AC2) · **Verifies:** DES-001 · *(preview.md §UX Notes UX-001)*
 - **Components:** `Home`, `storage.ts`
 - **Scenario:** browser storage rejects the read on dashboard load
 - **Setup:** render the dashboard; make `readExpenses`/`loadExpenses` report failure
@@ -169,11 +175,14 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 - **Implements:** REQ-001 (AC2) · **Verifies:** DES-002
 - **Components:** `ExpenseForm`
-- **Scenario:** backstop validation surfaces in the UI
-- **Setup:** render the form; force an invalid composed date
+- **Scenario:** backstop validation surfaces in the UI (the dropdowns cannot produce an invalid
+  date, so this exercises the **backstop path** — the invalid composed value is injected via the
+  form's own state, not by interaction)
+- **Setup:** render the form with a forced-invalid composed date
 - **Steps:** 1. submit
 - **Expected:** a `role="alert"` message naming the date field is shown, the field is marked
-  (`aria-invalid`), and `onAdd` is not called
+  (`aria-invalid`), and `onAdd` is not called. *(Complements unit TST-003; TST-022 covers the
+  reachable empty-date case.)*
 - **Level:** integration
 
 ### TST-015 — An unknown path shows the friendly error screen with a link home
@@ -208,7 +217,7 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 ### TST-018 — The date dropdowns are accessible
 
-- **Implements:** REQ-001 · **Verifies:** DES-004, UX-002
+- **Implements:** REQ-001 · **Verifies:** DES-004 · *(preview.md §UX Notes UX-002)*
 - **Components:** `ExpenseForm`
 - **Scenario:** accessible labelling and keyboard order for the three dropdowns
 - **Given:** the form is rendered
@@ -219,7 +228,7 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 ### TST-020 — Focus moves to the warning on a failed save
 
-- **Implements:** REQ-002 · **Verifies:** DES-001, UX-003
+- **Implements:** REQ-002 · **Verifies:** DES-001 · *(preview.md §UX Notes UX-003)*
 - **Components:** `AddExpense`, `ExpenseForm`
 - **Scenario:** keyboard users notice the failure message
 - **Setup:** render the add flow; make `saveExpenses` throw
@@ -241,7 +250,8 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 ### TST-023 — An empty amount is rejected with a visible message
 
 - **Verifies:** design.md §Interface Contracts (`expense.ts`) + §Data Model (amount is a
-  positive number) — existing behaviour, guarded here
+  positive number) — **regression guard of the existing suite** (`tests/expense.test.ts`,
+  `tests/ExpenseForm.test.tsx`); no REQ covers amount validation
 - **Components:** `ExpenseForm`
 - **Scenario:** submitting with the amount left empty
 - **Setup:** render the form; leave **Amount** empty; choose a category and a date
@@ -252,8 +262,8 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 ### TST-024 — A zero or negative amount is rejected with a visible message
 
-- **Verifies:** design.md §Data Model (amount must be a positive number) — existing behaviour,
-  guarded here
+- **Verifies:** design.md §Data Model (amount must be a positive number) — **regression guard of
+  the existing suite** (`tests/expense.test.ts`, `tests/ExpenseForm.test.tsx`)
 - **Components:** `ExpenseForm`
 - **Scenario:** non-positive amounts are refused
 - **Setup:** render the form; enter amount `0` or a negative value
@@ -263,12 +273,72 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 - **Edge cases:** `0`, `-5`, a non-numeric string
 - **Level:** integration
 
+### TST-019 — The error screen is a proper, accessible landing
+
+- **Implements:** REQ-004 · **Verifies:** DES-003 · *(preview.md §UX Notes UX-005)*
+- **Components:** `ErrorScreen`, router `errorElement`
+- **Scenario:** the friendly screen behaves like a real page
+- **Given:** an unknown path (or a route that throws)
+- **When:** the error screen mounts
+- **Then:** it renders an `<h1>` heading, moves focus to it, updates `document.title`, and
+  "Back to Dashboard" is a real link (`role="link"`), not a button
+- **Level:** integration
+
+### TST-025 — A failed delete is reported, not crashed
+
+- **Implements:** REQ-002 (AC3) · **Verifies:** DES-001
+- **Components:** `Home`, `storage.ts`
+- **Scenario:** storage fails while deleting an expense
+- **Setup:** render the dashboard with expenses; make `saveExpenses` throw; confirm the deletion
+- **Steps:** 1. click **Delete** · 2. confirm
+- **Expected:** a `role="alert"` message is shown; the app does **not** crash; the visible list
+  stays consistent with what is actually stored (no silent divergence)
+- **Level:** integration
+
+### TST-026 — An added expense counts toward the dashboard total
+
+- **Implements:** REQ-001 · **Verifies:** DES-004, DES-002
+- **Components:** `AddExpense` / `ExpenseForm` → `Home`
+- **Scenario:** the end-to-end join between the add flow and the monthly total
+- **Setup:** render the add flow; save a valid expense dated in the current month
+- **Steps:** 1. submit · 2. land on the dashboard
+- **Expected:** the new expense appears in the list **and** is included in that month's total
+- **Level:** integration
+
 ## E2E Tests
 
 > **Deferred this sprint.** No browser runner is installed (`testing.visual.enabled: false`).
 > The routing/storage flows above are exercised through Testing Library against jsdom, which is
 > sufficient for three small, local changes. A real browser runner is the alternative documented
 > in the strategy and can be enabled later via `/gse:tests --setup` / `--visual`.
+
+## Performance Tests
+
+> Scale checks for a growing history (REQ-101). A *soft*, generous timing budget only —
+> the test environment is jsdom, not a real browser, so wall-clock numbers are a proxy and
+> must not make the suite flaky (P15).
+
+### TST-027 — Dashboard handles 1,000 expenses
+
+- **Implements:** REQ-101 · **Verifies:** scale correctness
+- **Components:** `Home`, `storage.ts`
+- **Scenario:** a large stored history (customer accumulates expenses over time)
+- **Setup:** seed storage with 1,000 expenses, all dated within one month
+- **Steps:** 1. render the dashboard
+- **Expected:** all 1,000 rows are listed; the **monthly total is exactly correct**; no error.
+  *(Soft)* it renders within a generous budget — logged, not a hard failure.
+- **Level:** performance
+
+### TST-028 — Adding an expense when 1,000 already exist
+
+- **Implements:** REQ-101 · **Verifies:** DES-001 (read-before-write at volume)
+- **Components:** `AddExpense`, `storage.ts`
+- **Scenario:** the add flow with a large existing list
+- **Setup:** seed storage with 1,000 expenses
+- **Steps:** 1. add one more valid expense
+- **Expected:** 1,001 are stored; the new expense is present; the total updates — exercising the
+  read-before-write path with a large list
+- **Level:** performance
 
 ## Policy Tests
 
@@ -298,22 +368,24 @@ acceptance criteria starts from its acceptance test, seen failing, then the code
 
 | Requirement | Unit Tests | Integration | E2E | Risk |
 |-------------|------------|-------------|-----|------|
-| REQ-001     | TST-001, TST-002, TST-003, TST-004, TST-021 | TST-013, TST-014, TST-018, TST-022 | — | high |
-| REQ-002     | TST-005    | TST-010, TST-011, TST-012, TST-020 | — | high |
-| REQ-004     | —          | TST-015, TST-016, TST-017 | — | medium |
+| REQ-001     | TST-001, TST-002, TST-003, TST-004, TST-021 | TST-013, TST-014, TST-018, TST-022, TST-026 | — | high |
+| REQ-002     | TST-005    | TST-010, TST-011, TST-012, TST-020, TST-025 | — | high |
+| REQ-004     | —          | TST-015, TST-016, TST-017, TST-019 | — | medium |
+| REQ-101 *(NFR)* | —      | TST-027, TST-028 *(performance)* | — | medium |
 | Amount rule *(existing behaviour)* | *(existing suite)* | TST-023, TST-024 | — | medium |
 
 ## Notes
 
-- **Count:** 20 checks — 6 unit (TST-001..005, TST-021), 13 integration
-  (TST-010..018, TST-020, TST-022..024), 1 policy (TST-030) — plus the existing test suite as
-  the regression net.
+- **Count:** 25 checks — 6 unit (TST-001..005, TST-021), 16 integration
+  (TST-010..020, TST-022..026), 2 performance (TST-027, TST-028), 1 policy (TST-030) — plus the
+  existing test suite as the regression net.
 - **Coverage guardrail:** minimum 60% (`.gse/config.yaml → testing.coverage.minimum`); must-
   priority requirements target 100% (REQ-001, REQ-002), should-priority 80% (REQ-004).
-- **Review passes:** the **strategy review** (`[STRATEGY]`) and **TST-spec review**
-  (`[TST-SPEC]`) passes were both **skipped** — none of their auto-triggers fired (domain is not
-  security-sensitive; sprint budget 5 ≤ 15; no `quality_gap` TST; TST count < 20; no flag).
-  They can be forced later with `/gse:tests --review-strategy` / `--review-specs`.
+- **Review passes:** the **strategy review** (`[STRATEGY]`) was **skipped** — none of its
+  auto-triggers fired (domain is not security-sensitive; sprint budget 6 ≤ 15; no flag). The
+  **TST-spec review** (`[TST-SPEC]`) **ran** — 25 TSTs ≥ the 20 auto-trigger — and is recorded in
+  `review.md` (0 HIGH / 6 MEDIUM / 6 LOW). Re-runnable via `/gse:tests --review-strategy` /
+  `--review-specs`.
 - **Recommended approach (`testing.strategy: auto` → `atdd`).** Write each acceptance test
   first (seen failing), then the code. Three reasons from this project: (1) the domain is a
   React SPA where the acceptance criteria map cleanly onto component tests; (2) the sprint's
