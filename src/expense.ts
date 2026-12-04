@@ -51,21 +51,22 @@ function isRealDate(value: string): boolean {
   return day >= 1 && day <= daysInMonth(year, month)
 }
 
-export function validateExpense(input: ExpenseInput): ValidationResult {
-  // Guard against missing input: validation always returns a result, it never throws.
-  const source = input ?? ({} as ExpenseInput)
+// Accepts any shape — a partial, null or missing draft — and always returns a result,
+// never throws. The parameter type now says so, instead of hiding behind a cast (RVW-033).
+export function validateExpense(input: Partial<ExpenseInput> | null | undefined): ValidationResult {
+  const { amount: rawAmount, category, date: rawDate } = input ?? {}
 
-  const amount = typeof source.amount === 'string' ? Number(source.amount) : source.amount
+  const amount = typeof rawAmount === 'string' ? Number(rawAmount) : rawAmount
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (amount === undefined || !Number.isFinite(amount) || amount <= 0) {
     return { ok: false, field: 'amount', message: 'Amount must be a positive number' }
   }
 
-  if (!isCategory(source.category)) {
+  if (!isCategory(category)) {
     return { ok: false, field: 'category', message: 'Category is required' }
   }
 
-  const date = typeof source.date === 'string' ? source.date.trim() : ''
+  const date = typeof rawDate === 'string' ? rawDate.trim() : ''
 
   if (date === '') {
     return { ok: false, field: 'date', message: 'Date is required' }
@@ -75,5 +76,5 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
     return { ok: false, field: 'date', message: 'Date must be a real date like 2026-11-10' }
   }
 
-  return { ok: true, value: { amount, category: source.category, date } }
+  return { ok: true, value: { amount, category, date } }
 }

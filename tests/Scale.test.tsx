@@ -5,15 +5,11 @@ import Home from '../src/pages/Home'
 import { routes } from '../src/App'
 import { loadExpenses, STORAGE_KEY } from '../src/storage'
 import type { Expense } from '../src/storage'
+import { currentMonth } from '../src/money'
 
 // REQ-101 — the app must stay correct with a large history (customers accumulate
 // expenses). These guard against "works with 3 items, breaks with many".
 // The clock is frozen at 2026-06-15 (tests/setup.ts), so "this month" is 2026-06.
-
-function currentMonth(): string {
-  const now = new Date()
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
 
 function seed(count: number): Expense[] {
   // Dated in the *current* month, so the dashboard's monthly total includes them.

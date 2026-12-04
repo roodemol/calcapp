@@ -12,9 +12,10 @@ export type Expense = ExpenseDraft & { id?: string }
 // is reported as failure — never as "empty" — so the caller cannot overwrite it.
 export type ReadResult = { ok: true; expenses: Expense[] } | { ok: false }
 
-// Mirrors the rules validateExpense applies on the way in. The dashboard spreads,
-// sorts and formats whatever comes back, so a row it cannot handle is dropped
-// instead of being passed on to crash the render.
+// Keeps the rows the dashboard can render and drops the rest, so a malformed row never
+// crashes the render. Deliberately *more lenient* on the date than validateExpense — a
+// non-empty string is enough here, because the read side must never drop a row it could
+// still show; it is the write rule that stops malformed dates from being created (RVW-034).
 function isStoredExpense(value: unknown): value is Expense {
   if (typeof value !== 'object' || value === null) return false
 
@@ -39,7 +40,9 @@ export function readExpenses(): ReadResult {
   let raw: string | null
   try {
     raw = localStorage.getItem(STORAGE_KEY)
-  } catch {
+  } catch (error) {
+    // Dev diagnostics only: distinguish a thrown read from corrupt JSON (RVW-036).
+    if (import.meta.env.DEV) console.warn('calcapp: could not read storage', error)
     return { ok: false }
   }
 
@@ -48,7 +51,8 @@ export function readExpenses(): ReadResult {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
-  } catch {
+  } catch (error) {
+    if (import.meta.env.DEV) console.warn('calcapp: stored expenses are not valid JSON', error)
     return { ok: false }
   }
 

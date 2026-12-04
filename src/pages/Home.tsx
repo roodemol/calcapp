@@ -2,16 +2,9 @@ import { useState } from 'react'
 import AlertMessage from '../AlertMessage'
 import { MESSAGES } from '../messages'
 import { useDocumentTitle } from '../useDocumentTitle'
-import { formatAmount, monthTotal } from '../money'
+import { currentMonth, formatAmount, monthTotal } from '../money'
 import { readExpenses, saveExpenses } from '../storage'
 import type { ReadResult } from '../storage'
-
-// "This month" is the current calendar month in local time, matching the dates
-// read from the date input.
-function currentMonth(): string {
-  const now = new Date()
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
-}
 
 export default function Home() {
   const [result, setResult] = useState<ReadResult>(() => readExpenses())
