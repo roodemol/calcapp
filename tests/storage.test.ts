@@ -1,5 +1,6 @@
+import { vi } from 'vitest'
 import type { ExpenseDraft } from '../src/expense'
-import { loadExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
+import { loadExpenses, readExpenses, saveExpenses, STORAGE_KEY } from '../src/storage'
 
 const expenses: ExpenseDraft[] = [
   { amount: 42.5, category: 'Food', date: '2026-11-10' },
@@ -66,5 +67,50 @@ describe('saveExpenses and loadExpenses', () => {
     saveExpenses([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
 
     expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
+  })
+})
+
+// TST-005 — readExpenses reports failure instead of throwing, and unreadable data
+// is never mistaken for "empty" (DEC-009): the add flow must not overwrite it.
+describe('TST-005 readExpenses', () => {
+  it('reports failure when the browser storage throws on read', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+
+    expect(readExpenses()).toEqual({ ok: false })
+    expect(loadExpenses()).toEqual([])
+  })
+
+  it.each(['not json at all', '"hello"', '42', '{"expenses": []}'])(
+    'reports failure for unreadable stored data (%s)',
+    (raw) => {
+      localStorage.setItem(STORAGE_KEY, raw)
+
+      expect(readExpenses()).toEqual({ ok: false })
+    },
+  )
+
+  it('treats "nothing stored" as a successful empty read', () => {
+    localStorage.removeItem(STORAGE_KEY)
+
+    expect(readExpenses()).toEqual({ ok: true, expenses: [] })
+  })
+
+  it('keeps good rows and drops the malformed ones', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'good', amount: 1.5, category: 'Food', date: '2026-11-10' },
+        { id: 'bad', amount: -1, category: 'Food', date: '2026-11-10' },
+      ]),
+    )
+
+    const result = readExpenses()
+
+    expect(result.ok).toBe(true)
+    if (result.ok) {
+      expect(result.expenses).toEqual([{ id: 'good', amount: 1.5, category: 'Food', date: '2026-11-10' }])
+    }
   })
 })

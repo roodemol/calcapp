@@ -1,0 +1,103 @@
+import { StrictMode } from 'react'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { createMemoryRouter, RouterProvider } from 'react-router'
+import { vi } from 'vitest'
+import { routes } from '../src/App'
+import Home from '../src/pages/Home'
+import { STORAGE_KEY } from '../src/storage'
+
+// REQ-002 — a storage failure on read, on add-write or on delete-write must never
+// lose the user's entry and never crash the screen (DEC-004, DEC-009).
+
+function renderAddPage() {
+  const router = createMemoryRouter(routes, { initialEntries: ['/add'] })
+  render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  )
+}
+
+function fillForm() {
+  fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '42.5' } })
+  fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Food' } })
+  fireEvent.change(screen.getByLabelText('Year'), { target: { value: '2026' } })
+  fireEvent.change(screen.getByLabelText('Month'), { target: { value: '11' } })
+  fireEvent.change(screen.getByLabelText('Day'), { target: { value: '10' } })
+}
+
+describe('TST-010 a failed save keeps the expense and stays on the form', () => {
+  it('shows a message and does not navigate away', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    renderAddPage()
+    fillForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/save|could not/i)
+    // still on the form, with the entered values kept
+    expect(screen.getByLabelText('Amount')).toHaveValue(42.5)
+  })
+})
+
+describe('TST-011 a failed read shows a distinct error state', () => {
+  it('warns instead of claiming there are no expenses', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+
+    render(<Home />)
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/read|could not/i)
+    expect(screen.queryByText(/no expenses yet/i)).not.toBeInTheDocument()
+  })
+})
+
+describe('TST-012 the add flow refuses to overwrite unreadable data', () => {
+  it('does not write when the read failed', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('storage blocked')
+    })
+    const setItem = vi.spyOn(Storage.prototype, 'setItem')
+
+    renderAddPage()
+    fillForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(setItem).not.toHaveBeenCalled()
+  })
+})
+
+describe('TST-020 focus moves to the warning on a failed save', () => {
+  it('puts focus on the alert so keyboard users notice it', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    renderAddPage()
+    fillForm()
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(screen.getByRole('alert')).toHaveFocus()
+  })
+})
+
+describe('TST-025 a failed delete is reported, not crashed', () => {
+  it('shows a message and keeps the app alive', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([{ id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' }]),
+    )
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('quota exceeded')
+    })
+
+    render(<Home />)
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+
+    expect(screen.getByRole('alert')).toHaveTextContent(/delete|could not/i)
+  })
+})
