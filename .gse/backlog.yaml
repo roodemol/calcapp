@@ -5,16 +5,16 @@
 
 items:
   - id: TASK-001
-    title: "Validate and trim the expense date"
-    description: "The date is checked trimmed but stored untrimmed (RVW-3), and only emptiness is checked so non-ISO dates reach storage and are silently dropped from the total (RVW-4)."
+    title: "Prevent invalid expense dates with synced date dropdowns"
+    description: "Only emptiness is checked, so non-ISO or impossible dates reach storage and are silently dropped from the total (RVW-4); the date is also stored untrimmed (RVW-3). Per DEC-007, replace the single date field with three synced dropdowns (year/month/day) so an impossible date cannot be chosen; keep validateExpense as a backstop."
     artefact_type: code
     sprint: 1
     priority: must
     complexity: 2
     traces:
       implements: [REQ-001]
-      derives_from: []
-    acceptance_criteria: "A date like ' 2026-11-10 ' is stored trimmed; a non-ISO date is rejected with a message naming the field; existing tests still pass."
+      derives_from: [DEC-007]
+    acceptance_criteria: "Choosing a month/year offers only the real days for that month (no 31 February; leap years correct); the value is stored as YYYY-MM-DD; a malformed value that ever reaches validation is rejected with a message naming the field (role=alert); existing storage round-trip tests still pass."
     status: planned
     requires_review: true
     delivered_at: null
@@ -37,7 +37,7 @@ items:
       code_coverage: null
       summary: null
     created: "2026-12-03T15:10:00+01:00"
-    updated: "2026-12-03T15:45:00+01:00"
+    updated: "2026-12-04T10:30:00+01:00"
 
   - id: TASK-002
     title: "Guard browser-storage access against errors"
@@ -213,3 +213,38 @@ items:
       summary: null
     created: "2026-12-03T15:10:00+01:00"
     updated: "2026-12-03T15:45:00+01:00"
+
+  - id: TASK-007
+    title: "Provide a durable backup of expenses beyond browser storage"
+    description: "The app's only store is browser localStorage; if a write fails and is never retried, that entry is not persisted. REQ-002 only warns the user and keeps the input on screen — it is not a backup. Explore a durable persistence option (e.g. export/import expenses to a file, or IndexedDB) in a future cycle. Raised by the user during the sprint-1 preview discussion (storage durability)."
+    artefact_type: requirement
+    sprint: null
+    priority: could
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: []
+    acceptance_criteria: "A durable backup path exists (e.g. export expenses to a file and import them back on the same browser) so an entry survives a storage failure; the chosen approach is recorded as a design decision."
+    status: open
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: user
+    origin_ref: "preview discussion — storage durability (sprint 1)"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-04T10:20:00+01:00"
+    updated: "2026-12-04T10:20:00+01:00"

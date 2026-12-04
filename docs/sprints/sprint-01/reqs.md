@@ -9,7 +9,7 @@ gse:
     decided_by: []
   status: approved
   created: "2026-12-03"
-  updated: "2026-12-03"
+  updated: "2026-12-04"
 ---
 
 # Requirements — Sprint 1
@@ -21,17 +21,22 @@ gse:
 
 ## Functional Requirements
 
-### REQ-001 — The expense date is validated and trimmed
+### REQ-001 — The expense date is captured safely and stored cleanly
 
 - **Type:** functional
 - **Actor:** the app's user (a person tracking their own expenses)
-- **Capability:** the app checks the date field and stores a clean value
-- **Rationale:** so a mistyped date cannot silently vanish from the monthly total
+- **Capability:** the app prevents an impossible date from being entered and stores a clean `YYYY-MM-DD` value
+- **Rationale:** so a mistyped or impossible date cannot silently vanish from the monthly total
 - **Priority:** Must
 - **Acceptance Criteria:**
-  1. Given a date with stray spaces like ` 2026-11-10 `, when the user saves, then it is stored as `2026-11-10` and counts toward that month's total.
-  2. Given a date that is not a real calendar date in `YYYY-MM-DD` form (e.g. `2026-13-01`, `2026-11-31`, `2026-1-1`, `10/11/2026`), when the user saves, then a message names the date field (announced with `role="alert"`) and nothing is saved.
+  1. Given the user chooses a year and a month, when the day options are shown, then only **real days for that month/year** are offered (e.g. February offers 1–28 in a common year, 1–29 in a leap year), and the stored value is `YYYY-MM-DD` and counts toward that month's total.
+  2. Given a malformed or impossible date that ever reaches validation (e.g. assigned outside the UI), when the user saves, then a message names the date field (announced with `role="alert"`) and nothing is saved.
 - **Traces:** derives_from (TASK-001) | tested_by (—)
+
+> **Amended 2026-12-04 (DEC-007).** The date is now entered via **three synced dropdowns**
+> (year / month / day) rather than a free text field, so criterion 2's "type a bad date"
+> scenario no longer occurs through the UI — validation is kept as a backstop. Criterion 1 was
+> rephrased accordingly (previous wording covered trimming stray spaces around a typed date).
 
 ### REQ-002 — A failed save never loses the expense
 
@@ -70,11 +75,11 @@ Their IDs stay reserved; they will be formalised when their tasks are planned in
 
 ## Traceability Matrix
 
-| Req ID  | Design | Tests | Status   |
-|---------|--------|-------|----------|
-| REQ-001 | —      | —     | approved |
-| REQ-002 | —      | —     | approved |
-| REQ-004 | —      | —     | approved |
+| Req ID  | Design            | Tests | Status   |
+|---------|-------------------|-------|----------|
+| REQ-001 | DES-002, DES-004  | —     | approved |
+| REQ-002 | —                 | —     | approved |
+| REQ-004 | —                 | —     | approved |
 
 ## Quality Coverage Matrix
 

@@ -7,10 +7,10 @@ gse:
     derives_from: [TASK-001, TASK-002, TASK-004]
     implements: [REQ-001, REQ-002, REQ-004]
     tested_by: []
-    decided_by: [DEC-004, DEC-005, DEC-006]
+    decided_by: [DEC-004, DEC-005, DEC-006, DEC-007]
   status: approved
   created: "2026-12-03"
-  updated: "2026-12-03"
+  updated: "2026-12-04"
 ---
 
 # Design Decisions — Sprint 1
@@ -66,6 +66,20 @@ introduced.
 - **Status:** accepted
 - **Traces:** decided_by DEC-006
 
+### DES-004 — Date input UI: three synced dropdowns
+
+- **Context:** REQ-001 amended at the preview Gate (DEC-007): an impossible date must be **prevented at input**, not merely rejected afterwards (Nielsen 5 — error prevention). The current form uses a single `<input type="date">`.
+- **Options Considered:**
+  1. Three synced dropdowns (year, month, day); the day list adapts to the selected month/year — *pro: impossible dates cannot be chosen; con: three interactions per entry, plus a days-in-month helper.*
+  2. Hybrid — dropdowns for month/year plus a calendar picker for the day — *pro: familiar; con: mixed interaction model, more code.*
+  3. Native `<input type="date">` + validation + a format hint — *pro: least code; con: still allows a malformed value to be submitted and then rejected.*
+- **Decision:** Option 1.
+- **Rationale:** removes the invalid-date class of input entirely while preserving the stored `YYYY-MM-DD` format, so the dashboard, totals and existing storage tests are unaffected.
+- **Trade-offs:** more markup and a small days-in-month helper; three clicks instead of one. Accepted for the reliability gain.
+- **Implements:** REQ-001
+- **Status:** accepted
+- **Traces:** decided_by DEC-007
+
 ## Component Diagram
 
 ```
@@ -74,7 +88,7 @@ App (routes, errorElement)
  ├─ AddExpense (add flow) ──────────────────┤──> storage.ts ──> browser localStorage
  └─ ErrorScreen (unknown path / render error)│        │
                                              └──> expense.ts (validation rules)
-ExpenseForm (inputs + message) ──> expense.ts
+ExpenseForm (amount, category, date selects + message) ──> expense.ts
 ```
 
 ## Interface Contracts

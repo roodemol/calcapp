@@ -46,20 +46,30 @@ workflow:
     - activity: design
       completed_at: "2026-12-03T16:05:00+01:00"
       notes: "DES-001/002/003; OQ-001..003 resolved; design security pass clean (4 LOW, 2 folded in)"
-  active: preview
-  pending: [tests, produce, review, deliver]
+    - activity: preview
+      completed_at: "2026-12-04T10:35:00+01:00"
+      notes: "Static preview approved; UX pass (1 HIGH + 3 MEDIUM resolved); DEC-007 (synced date dropdowns) folded in; TASK-007 (durable backup) added to pool"
+    - activity: tests
+      completed_at: "2026-12-04T11:00:00+01:00"
+      notes: "Test strategy: web pyramid (unit 30 / integration 65 / policy 5); 20 TST (6 unit, 13 integration, 1 policy); coverage min 60%; test-first (atdd); E2E deferred; strategy + TST-spec review passes skipped (no triggers)"
+  active: produce
+  pending: [review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-03T15:45:00+01:00"
+  last_evaluated: "2026-12-04T10:35:00+01:00"
   scope_changes:
     - timestamp: "2026-12-03T15:45:00+01:00"
       trigger: tactical-replan
       description: "Sprint trimmed from 6 to 3 tasks (kept TASK-001, TASK-002, TASK-004); TASK-003, TASK-005 and TASK-006 returned to the backlog pool"
       budget_impact: "-5 pts"
+    - timestamp: "2026-12-04T10:35:00+01:00"
+      trigger: preview-gate
+      description: "DEC-007 — date input changed to three synced dropdowns (TASK-001 refined; REQ-001 amended; DES-004 added); no change to the sprint task set or budget"
+      budget_impact: "0 pts"
   alerts: []
 
 risks: []
 
 created: "2026-12-03T15:30:00+01:00"
-updated: "2026-12-03T16:05:00+01:00"
+updated: "2026-12-04T10:35:00+01:00"

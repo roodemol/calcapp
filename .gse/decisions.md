@@ -97,3 +97,20 @@
 - **Reversibility:** Low cost
 - **Review trigger:** none foreseen.
 - **Traces:** derives_from: [OQ-003, REQ-004] | impacts: [TASK-004] | supersedes: []
+
+### DEC-007 — Date input UI: three synced dropdowns (year / month / day)
+
+- **Sprint:** 1
+- **Type:** behavioral
+- **Tier:** Gate
+- **Date:** 2026-12-04
+- **Activity:** /gse:preview (raised at the preview validation Gate; recorded via the cross-cutting design-decision path)
+- **Decision:** Replace the single native date field on the Add Expense form with three synced dropdowns (year, month, day). The **day list adapts** to the selected month and year, so an impossible date (e.g. 31 February) cannot be chosen. The composed value is stored as `YYYY-MM-DD`. The `validateExpense` date rule is **kept as a backstop**.
+- **Context:** REQ-001 requires that malformed or impossible dates never silently drop an expense from the monthly total (RVW-4). The preview showed a free date field plus a validation message; the user preferred to **prevent** invalid dates at the source rather than reject them afterwards (Nielsen heuristic 5 — error prevention).
+- **Options considered:** A. three synced dropdowns + validation backstop (chosen); B. hybrid — dropdowns for month/year plus a calendar picker for the day; C. keep the native `<input type="date">` with validation + a format hint.
+- **Excluded alternative:** Removing validation and trusting the dropdowns alone — rejected: state can be assigned outside the UI, and keeping one validation function as the single source of truth is safer (defence in depth).
+- **Rationale:** eliminates the invalid-date class of input rather than catching it; preserves the stored `YYYY-MM-DD` format, so the dashboard, totals and existing data are unaffected (existing storage tests stay green).
+- **Consequences:** Now — extra markup plus a small days-in-month helper; 3 months — no malformed dates reach storage; 1 year — one clear input convention, easy to reason about. Reversible at moderate cost (revert to a native field).
+- **Reversibility:** Moderate cost
+- **Review trigger:** if a date-range picker or bulk entry is later introduced, revisit.
+- **Traces:** derives_from: [REQ-001] | impacts: [TASK-001, DES-002, DES-004] | supersedes: []
