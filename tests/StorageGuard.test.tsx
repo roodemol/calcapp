@@ -4,7 +4,7 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { vi } from 'vitest'
 import { routes } from '../src/App'
 import Home from '../src/pages/Home'
-import { STORAGE_KEY } from '../src/storage'
+import { loadExpenses, STORAGE_KEY } from '../src/storage'
 
 // REQ-002 — a storage failure on read, on add-write or on delete-write must never
 // lose the user's entry and never crash the screen (DEC-004, DEC-009).
@@ -90,11 +90,9 @@ describe('TST-020 focus moves to the warning on a failed save', () => {
 })
 
 describe('TST-025 a failed delete is reported, not crashed', () => {
-  it('shows a message and keeps the app alive', () => {
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([{ id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' }]),
-    )
+  it('shows a message, keeps the row listed, and leaves storage untouched', () => {
+    const stored = [{ id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' }]
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored))
     vi.spyOn(window, 'confirm').mockReturnValue(true)
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new Error('quota exceeded')
@@ -103,7 +101,10 @@ describe('TST-025 a failed delete is reported, not crashed', () => {
     render(<Home />)
     fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
 
+    // REQ-002 AC3 / DEC-008: reported, not crashed; the list and storage stay consistent.
     expect(screen.getByRole('alert')).toHaveTextContent(/delete|could not/i)
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(loadExpenses()).toEqual(stored)
   })
 })
 
