@@ -41,7 +41,15 @@ export default function Home() {
     if (id === undefined) return
     if (!window.confirm('Delete this expense?')) return
 
-    const remaining = expenses.filter((expense) => expense.id !== id)
+    // Read before writing, exactly like the add flow: never write from a stale
+    // snapshot, so an expense another tab added since mount is not overwritten (RVW-043).
+    const read = readExpenses()
+    if (!read.ok) {
+      setDeleteError('Could not read your saved expenses — nothing was changed. Please try again.')
+      return
+    }
+
+    const remaining = read.expenses.filter((expense) => expense.id !== id)
     try {
       saveExpenses(remaining)
     } catch {

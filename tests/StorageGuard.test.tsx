@@ -101,3 +101,31 @@ describe('TST-025 a failed delete is reported, not crashed', () => {
     expect(screen.getByRole('alert')).toHaveTextContent(/delete|could not/i)
   })
 })
+
+// RVW-043 regression — delete must read before writing (like the add flow), so an
+// expense another tab added since this screen mounted is never overwritten.
+describe('TST-025 delete reads before writing', () => {
+  it('keeps an expense another tab added while this screen was open', () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([{ id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' }]),
+    )
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    render(<Home />)
+
+    // A second tab adds an expense after this screen mounted.
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { id: 'a', amount: 1.5, category: 'Food', date: '2026-11-10' },
+        { id: 'b', amount: 9, category: 'Leisure', date: '2026-11-11' },
+      ]),
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
+
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]') as { id: string }[]
+    expect(stored.map((expense) => expense.id)).toContain('b')
+  })
+})
